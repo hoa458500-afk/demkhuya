@@ -14,6 +14,8 @@ class GiftBox {
 
     this.isOpened = false;
 
+    this.onOpened = null;
+
     this.particleManager = new ParticleManager(this.box);
 
     this.messageManager = new MessageManager(
@@ -60,6 +62,12 @@ class GiftBox {
     );
 
 }, CONFIG.message.delay);
+
+if (typeof this.onOpened === "function") {
+
+    this.onOpened();
+
+}
 
         // Các bước tiếp theo của Build002 sẽ được
         // bổ sung ở những lần sau:
