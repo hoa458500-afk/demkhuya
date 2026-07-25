@@ -40,9 +40,6 @@ class ParticleManager {
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
 
-        particle.style.left = "50%";
-        particle.style.top = "50%";
-
         particle.style.background =
             CONFIG.particles.colors[
                 Math.floor(
@@ -56,8 +53,15 @@ class ParticleManager {
         particle.style.setProperty("--move-x", `${x}px`);
         particle.style.setProperty("--move-y", `${y}px`);
 
-        particle.style.animationDuration =
-            `${CONFIG.particles.duration}ms`;
+        const duration = this.random(
+    CONFIG.particles.duration * 0.8,
+    CONFIG.particles.duration * 1.2
+);
+
+particle.style.animationDuration = `${duration}ms`;
+
+particle.style.animationDelay =
+`${this.random(0, 0.2)}s`;
 
         this.container.appendChild(particle);
 

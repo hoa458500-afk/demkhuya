@@ -10,19 +10,19 @@ class GiftBox {
 
     constructor() {
 
-        this.box = document.getElementById("gift-box");
+    this.box = document.getElementById("gift-box");
 
-        this.isOpened = false;
+    this.isOpened = false;
 
-        this.init();
+    this.particleManager = new ParticleManager(this.box);
 
-        this.particleManager = new ParticleManager(this.box);
+    this.messageManager = new MessageManager(
+        document.getElementById("intro-scene")
+    );
 
-        this.messageManager = new MessageManager(
-    document.getElementById("intro-scene")
-);
+    this.init();
 
-    }
+}
 
     init() {
 

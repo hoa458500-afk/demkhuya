@@ -1,0 +1,79 @@
+/* ==========================================
+   Sky Scene
+   ========================================== */
+
+#sky-scene{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #1A2550 0%,
+            #0D1738 45%,
+            #050A18 100%
+        );
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:100;
+
+}
+
+/* ==========================================
+   Moon
+   ========================================== */
+
+#aurora-moon{
+
+    position:absolute;
+
+    top:10%;
+    right:12%;
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #F7F5EE 0%,
+            #EAE6DA 70%,
+            #CFC9BC 100%
+        );
+
+    box-shadow:
+        0 0 40px rgba(255,255,220,.18);
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    z-index:20;
+
+}
+
+/* ==========================================
+   Scene Transition
+   ========================================== */
+
+#sky-scene{
+
+    transition:
+        opacity 2s ease;
+
+}
+
+#sky-scene.active{
+
+    opacity:1;
+
+}

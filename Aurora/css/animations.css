@@ -11,6 +11,8 @@
 
     transform-origin: center bottom;
 
+    will-change: transform;
+
 }
 
 /* Soft glow */
@@ -53,7 +55,7 @@
 
     50% {
 
-        transform: translateY(-8px) scale(1.01);
+        transform: translateY(-6px) scale(1.01);
 
     }
 

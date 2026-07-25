@@ -9,9 +9,11 @@ class App {
 
     constructor() {
 
-        this.giftBox = null;
+    this.giftBox = null;
+    this.sky = null;
+    this.scene = null;
 
-    }
+}
 
     start() {
 
@@ -24,7 +26,15 @@ class App {
 
         this.giftBox = new GiftBox();
 
+        this.sky = new Sky(
+    document.getElementById("sky-scene")
+);
+
+this.sky.init();
+
         console.log("✅ Aurora Started");
+
+        this.scene = new SceneManager();
 
     }
 

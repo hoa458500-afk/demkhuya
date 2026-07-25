@@ -10,24 +10,37 @@ class MessageManager {
 
     constructor(container) {
 
-        this.container = container;
-        this.message = null;
+    this.container = container;
+    this.message = null;
+    this.hideTimer = null;
+    this.hideTimer = null;
 
-    }
+}
 
     show(text) {
 
         if (this.message) {
 
-            this.message.remove();
+    this.message.remove();
+    this.message = null;
 
-        }
+}
+
+clearTimeout(this.hideTimer);
+
+clearTimeout(this.hideTimer);
 
         this.message = document.createElement("div");
 
         this.message.id = "aurora-message";
 
-        this.message.innerHTML = text.replace(/\n/g, "<br>");
+        const lines = text.split("\n");
+
+this.message.innerHTML = lines
+    .map((line, index) =>
+        `<span class="message-line" style="animation-delay:${index * 0.35}s">${line}</span>`
+    )
+    .join("");
 
         this.container.appendChild(this.message);
 
@@ -37,9 +50,9 @@ class MessageManager {
 
         });
 
-        setTimeout(() => {
+        this.hideTimer = setTimeout(() => {
 
-            this.hide();
+        this.hide();
 
         }, CONFIG.message.duration);
 
