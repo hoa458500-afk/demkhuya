@@ -1,0 +1,44 @@
+/* ==========================================
+   Aurora 4.0
+   Layout
+   ========================================== */
+
+#app {
+
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+
+}
+
+#intro-scene {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+}
+
+#gift-container {
+
+    position: relative;
+
+    width: 260px;
+    height: 260px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10;
+
+}

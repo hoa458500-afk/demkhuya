@@ -1,0 +1,73 @@
+/* ==========================================
+   Aurora 4.0
+   Responsive
+   ========================================== */
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    #gift-container {
+
+        width: 220px;
+        height: 220px;
+
+    }
+
+    #gift-box {
+
+        transform: scale(.9);
+
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    #gift-container {
+
+        width: 190px;
+        height: 190px;
+
+    }
+
+    #gift-box {
+
+        transform: scale(.8);
+
+    }
+
+}
+
+/* Small Phones */
+
+@media (max-width: 480px) {
+
+    #gift-container {
+
+        width: 160px;
+        height: 160px;
+
+    }
+
+    #gift-box {
+
+        transform: scale(.7);
+
+    }
+
+}
+
+/* Landscape Phone */
+
+@media (max-height: 500px) {
+
+    #gift-container {
+
+        transform: scale(.75);
+
+    }
+
+}

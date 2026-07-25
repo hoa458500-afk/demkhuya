@@ -1,0 +1,102 @@
+/* ==========================================
+   Aurora 4.0
+   Animations
+   ========================================== */
+
+/* Gift breathing */
+
+#gift-box {
+
+    animation: giftFloat 4.5s ease-in-out infinite;
+
+    transform-origin: center bottom;
+
+}
+
+/* Soft glow */
+
+#gift-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -28px;
+
+    width: 120px;
+    height: 26px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: rgba(255, 214, 120, .18);
+
+    filter: blur(12px);
+
+    animation: glowPulse 4.5s ease-in-out infinite;
+
+    z-index: -1;
+
+}
+
+/* Floating */
+
+@keyframes giftFloat {
+
+    0% {
+
+        transform: translateY(0px) scale(1);
+
+    }
+
+    50% {
+
+        transform: translateY(-8px) scale(1.01);
+
+    }
+
+    100% {
+
+        transform: translateY(0px) scale(1);
+
+    }
+
+}
+
+/* Glow */
+
+@keyframes glowPulse {
+
+    0% {
+
+        opacity: .25;
+
+        transform:
+            translateX(-50%)
+            scale(.95);
+
+    }
+
+    50% {
+
+        opacity: .65;
+
+        transform:
+            translateX(-50%)
+            scale(1.15);
+
+    }
+
+    100% {
+
+        opacity: .25;
+
+        transform:
+            translateX(-50%)
+            scale(.95);
+
+    }
+
+}

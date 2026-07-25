@@ -1,0 +1,267 @@
+/* ==========================================
+   Aurora 4.0
+   Gift Box
+   ========================================== */
+
+#gift-box{
+
+    position:relative;
+
+    width:240px;
+    height:240px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+/* ---------- Shadow ---------- */
+
+.gift-shadow{
+
+    position:absolute;
+
+    bottom:12px;
+
+    width:165px;
+    height:32px;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.38);
+
+    filter:blur(18px);
+
+    z-index:1;
+
+}
+
+/* ---------- Glow ---------- */
+
+.gift-glow{
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:rgba(167,216,255,.18);
+
+    filter:blur(32px);
+
+    z-index:2;
+
+}
+
+/* ---------- Base ---------- */
+
+.gift-base{
+
+    position:absolute;
+
+    bottom:24px;
+
+    width:180px;
+    height:126px;
+
+    border-radius:0 0 18px 18px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #dd6279,
+            #c94a64 55%,
+            #9f344c
+        );
+
+    box-shadow:
+        0 22px 30px rgba(0,0,0,.28),
+        inset 0 2px 0 rgba(255,255,255,.18);
+
+    z-index:5;
+
+}
+
+/* ---------- Highlight ---------- */
+
+.gift-highlight{
+
+    position:absolute;
+
+    left:12px;
+    right:12px;
+    top:10px;
+
+    height:26px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.22),
+            rgba(255,255,255,0)
+        );
+
+}
+
+/* ---------- Ribbons ---------- */
+
+.gift-ribbon{
+
+    position:absolute;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFF0AE,
+            #F3D47A,
+            #E5B94E
+        );
+
+}
+
+.ribbon-vertical{
+
+    left:50%;
+
+    width:20px;
+    height:100%;
+
+    transform:translateX(-50%);
+
+}
+
+.ribbon-horizontal{
+
+    top:42px;
+
+    width:100%;
+    height:20px;
+
+}
+
+/* ---------- Lid ---------- */
+
+.gift-lid{
+
+    position:absolute;
+
+    top:44px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:192px;
+    height:58px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ef7a91,
+            #d95a73,
+            #bc435c
+        );
+
+    box-shadow:
+        0 10px 20px rgba(0,0,0,.25),
+        inset 0 2px 0 rgba(255,255,255,.22);
+
+    transform-origin:center bottom;
+
+    z-index:10;
+
+}
+
+.gift-lid .ribbon-horizontal{
+
+    top:19px;
+
+}
+
+.gift-lid .ribbon-vertical{
+
+    height:100%;
+
+}
+
+/* ---------- Bow ---------- */
+
+.gift-bow{
+
+    position:absolute;
+
+    width:82px;
+    height:42px;
+
+    left:50%;
+    top:-20px;
+
+    transform:translateX(-50%);
+
+    overflow:visible;
+
+}
+
+/* ---------- Hover ---------- */
+
+#gift-box{
+
+    cursor:pointer;
+
+    transition:
+        transform .35s ease,
+        filter .35s ease;
+
+}
+
+#gift-box:hover{
+
+    transform:scale(1.03);
+
+    filter:brightness(1.05);
+
+}
+
+/* ---------- Ready for Build002 ---------- */
+
+#gift-box.open .gift-lid{
+
+    transform:
+        translateX(-50%)
+        rotate(-18deg);
+
+}
+
+#gift-box.open .gift-glow{
+
+    animation:
+        giftLight 1.2s ease forwards;
+
+}
+
+@keyframes giftLight{
+
+    0%{
+
+        opacity:.2;
+
+        transform:scale(.6);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(2.8);
+
+    }
+
+}
