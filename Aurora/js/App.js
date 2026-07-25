@@ -2,7 +2,6 @@
  * ==========================================
  * Aurora 4.0
  * App
- * Build 001
  * ==========================================
  */
 
@@ -10,7 +9,7 @@ class App {
 
     constructor() {
 
-        this.giftBox = new GiftBox();
+        this.giftBox = null;
 
     }
 
@@ -23,7 +22,7 @@ class App {
             "color:#FFD66B;font-size:16px;font-weight:bold;"
         );
 
-        this.giftBox.init();
+        this.giftBox = new GiftBox();
 
         console.log("✅ Aurora Started");
 
@@ -33,8 +32,6 @@ class App {
 
 window.addEventListener("DOMContentLoaded", () => {
 
-    const app = new App();
-
-    app.start();
+    new App().start();
 
 });

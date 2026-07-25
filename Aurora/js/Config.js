@@ -2,33 +2,58 @@
  * ==========================================
  * Aurora 4.0
  * Config
+ * Build 002
  * ==========================================
  */
 
 const CONFIG = {
 
-    APP_NAME: "Aurora 4.0",
+    gift: {
 
-    VERSION: "Build 001",
+        openAngle: -30,
 
-    DEBUG: true,
-
-    GIFT: {
-
-        FLOAT_DURATION: 4500,
-
-        SCALE: 1,
-
-        CLICKABLE: false
+        openDuration: 1200
 
     },
 
-    SCENE: {
+    particles: {
 
-        CURRENT: "INTRO"
+        count: 45,
+
+        duration: 2600,
+
+        minSize: 3,
+
+        maxSize: 8,
+
+        speedMin: 1,
+
+        speedMax: 3,
+
+        colors: [
+
+            "#F8FBFF",
+            "#E8EDF8",
+            "#A7D8FF"
+
+        ]
+
+    },
+
+    message: {
+
+        delay: 1800,
+
+        duration: 3000
+
+    },
+
+    camera: {
+
+        delay: 5200,
+
+        duration: 4000
 
     }
 
 };
-
-Object.freeze(CONFIG);

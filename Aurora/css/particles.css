@@ -1,0 +1,65 @@
+/* ==========================================
+   Aurora 4.0
+   Particles
+   Build 002
+   ========================================== */
+
+.aurora-particle{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.8),
+        0 0 14px rgba(167,216,255,.6);
+
+    transform:
+        translate(-50%,-50%);
+
+    animation:
+        auroraParticle linear forwards;
+
+    z-index:100;
+
+}
+
+@keyframes auroraParticle{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-50%)
+            scale(.2);
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translate(
+                calc(-50% + var(--move-x)),
+                calc(-50% + var(--move-y))
+            )
+            scale(1.2);
+
+    }
+
+}

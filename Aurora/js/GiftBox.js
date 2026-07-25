@@ -2,7 +2,7 @@
  * ==========================================
  * Aurora 4.0
  * Gift Box
- * Build 001
+ * Build 002
  * ==========================================
  */
 
@@ -10,70 +10,64 @@ class GiftBox {
 
     constructor() {
 
-        this.element = document.getElementById("gift-box");
+        this.box = document.getElementById("gift-box");
 
         this.isOpened = false;
+
+        this.init();
+
+        this.particleManager = new ParticleManager(this.box);
+
+        this.messageManager = new MessageManager(
+    document.getElementById("intro-scene")
+);
 
     }
 
     init() {
 
-        if (!this.element) {
-
-            console.error("GiftBox not found.");
-
-            return;
-
-        }
+        if (!this.box) return;
 
         this.bindEvents();
-
-        console.log("🎁 GiftBox Ready");
 
     }
 
     bindEvents() {
 
-        this.element.addEventListener("click", () => {
+        this.box.addEventListener("click", () => {
 
-            this.handleClick();
+            this.open();
 
         });
 
     }
 
-    handleClick() {
-
-        if (!CONFIG.GIFT.CLICKABLE) {
-
-            return;
-
-        }
-
-        if (this.isOpened) {
-
-            return;
-
-        }
-
-        this.open();
-
-    }
-
     open() {
+
+        if (this.isOpened) return;
 
         this.isOpened = true;
 
-        console.log("🎁 Opening Gift...");
+        this.box.classList.add("open");
 
-        /*
-         * Build002
-         *
-         * - Open Lid
-         * - Light
-         * - Particles
-         * - Message
-         */
+        this.particleManager.emit();
+
+        setTimeout(() => {
+
+    this.messageManager.show(
+`Trong này có cả một bầu trời...
+đang đợi bà vào ngắm này. 🌙`
+    );
+
+}, CONFIG.message.delay);
+
+        // Các bước tiếp theo của Build002 sẽ được
+        // bổ sung ở những lần sau:
+        //
+        // - Phát âm thanh mở hộp
+        // - Sinh hạt sáng
+        // - Hiện lời nhắn
+        // - Camera bay lên bầu trời
 
     }
 

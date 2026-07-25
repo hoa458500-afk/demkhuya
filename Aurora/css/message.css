@@ -1,0 +1,114 @@
+/* ==========================================
+   Aurora 4.0
+   Message
+   Build 002
+   ========================================== */
+
+#aurora-message{
+
+    position:absolute;
+
+    left:50%;
+    top:34%;
+
+    transform:translate(-50%,-50%) scale(.96);
+
+    width:min(700px,80vw);
+
+    text-align:center;
+
+    font-size:clamp(22px,2.2vw,34px);
+
+    line-height:1.8;
+
+    color:#F8FBFF;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,.45),
+        0 0 26px rgba(167,216,255,.25);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    white-space:pre-line;
+
+    z-index:500;
+
+}
+
+/* Hiện */
+
+#aurora-message.show{
+
+    animation:
+        auroraMessageIn .9s ease forwards;
+
+}
+
+/* Biến mất */
+
+#aurora-message.hide{
+
+    animation:
+        auroraMessageOut 1.2s ease forwards;
+
+}
+
+@keyframes auroraMessageIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-50%)
+            scale(.94);
+
+        filter:blur(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+
+@keyframes auroraMessageOut{
+
+    from{
+
+        opacity:1;
+
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+            translate(-50%,-70%)
+            scale(1.03);
+
+        filter:blur(14px);
+
+    }
+
+}
