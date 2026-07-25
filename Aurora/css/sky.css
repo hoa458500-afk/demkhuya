@@ -67,8 +67,16 @@
 
 #sky-scene{
 
-    transition:
-        opacity 2s ease;
+    position:absolute;
+    inset:0;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition: opacity 2s ease;
 
 }
 

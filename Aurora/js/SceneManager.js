@@ -17,11 +17,13 @@ class SceneManager {
 
     showSky() {
 
-        if (!this.sky) return;
+    if (!this.sky || !this.intro) return;
 
-        this.sky.classList.add("active");
+    this.fadeGift();
 
-    }
+    this.sky.classList.add("active");
+
+}
 
 fadeGift() {
 
