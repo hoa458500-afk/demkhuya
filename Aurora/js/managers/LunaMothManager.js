@@ -3,8 +3,8 @@
  * Aurora Engine
  * Luna Moth Manager
  * ------------------------------------------
- * Handles the Luna Moth.
- * Build 001
+ * Natural Flight Engine
+ * Build 004
  * ==========================================
  */
 
@@ -184,24 +184,25 @@ update() {
 
     destroy() {
 
-        clearTimeout(this.spawnTimer);
+    clearTimeout(this.spawnTimer);
+    clearInterval(this.flapTimer);
+    cancelAnimationFrame(this.animationId);
 
-        clearInterval(this.flapTimer);
+    this.spawnTimer = null;
+    this.flapTimer = null;
+    this.animationId = null;
 
-        cancelAnimationFrame(this.animationId);
+    if (this.moth) {
 
-    if (!this.moth) return;
+        this.moth.remove();
 
-    this.moth.remove();
-
-    this.moth = null;
-
-    this.moth = null;
-
-this.time = 0;
-
-this.angle = 0;
+        this.moth = null;
 
     }
+
+    this.time = 0;
+    this.angle = 0;
+
+}
 
 }
