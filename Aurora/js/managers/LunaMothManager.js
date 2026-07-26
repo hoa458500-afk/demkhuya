@@ -85,7 +85,9 @@ spawn() {
     this.x = -60;
 
     // Độ cao gốc
-    this.baseY = this.container.clientHeight * 0.35;
+    this.baseY =
+    this.container.clientHeight *
+    (0.25 + Math.random() * 0.25);
 
     this.y = this.baseY;
 
@@ -156,13 +158,22 @@ update() {
     this.x += this.speed;
 
     // Bay lượn
-    this.y =
-        this.baseY +
-        Math.sin(this.time) * this.waveHeight;
+    const wave1 =
+    Math.sin(this.time) * this.waveHeight;
+
+const wave2 =
+    Math.sin(this.time * 0.45) * 5;
+
+this.y =
+    this.baseY +
+    wave1 +
+    wave2;
 
     // Nghiêng theo quỹ đạo
-    this.angle =
-        Math.cos(this.time) * 6;
+    const tilt =
+    Math.cos(this.time) * 8;
+
+this.angle = tilt;
 
     // Vẽ
     this.render();
@@ -179,6 +190,9 @@ update() {
 
     this.animationId =
         requestAnimationFrame(() => this.update());
+
+        this.speed =
+    0.7 + Math.random() * 0.5;
 
 }
 

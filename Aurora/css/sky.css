@@ -522,7 +522,6 @@ animation:
     will-change:transform, opacity;
 
     transition:
-transform 4s linear,
-opacity .8s ease;
+    opacity .8s ease;
 
 }
