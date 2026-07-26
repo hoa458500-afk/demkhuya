@@ -76,7 +76,10 @@ scheduleSpawn() {
 
     this.container.appendChild(this.moth);
 
-this.setPosition(-40, 35);
+this.x = -40;
+this.y = 35;
+
+this.render();
 
 this.moth.addEventListener(
     "transitionend",
@@ -158,6 +161,22 @@ setPosition(x, y) {
 
 }
 
+render() {
+
+    if (!this.moth) return;
+
+    this.moth.style.transform =
+        `translate(${this.x}px, ${this.y}vh)
+         rotate(${this.angle}deg)`;
+
+}
+
+update() {
+
+    this.render();
+
+}
+
     destroy() {
 
         clearTimeout(this.spawnTimer);
@@ -203,15 +222,6 @@ setPosition(x, y) {
     break;
 
     }
-
-}
-
-render() {
-
-    if (!this.moth) return;
-
-    this.moth.style.transform =
-        `translate(${this.x}px, ${this.y}vh) rotate(${this.angle}deg)`;
 
 }
 
