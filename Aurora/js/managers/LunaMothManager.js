@@ -156,8 +156,7 @@ setPosition(x, y) {
     this.x = x;
     this.y = y;
 
-    this.moth.style.transform =
-        `translate(${x}px, ${y}vh)`;
+    this.render();
 
 }
 
@@ -182,6 +181,8 @@ update() {
         clearTimeout(this.spawnTimer);
 
         clearInterval(this.flapTimer);
+
+        cancelAnimationFrame(this.animationId);
 
     if (!this.moth) return;
 
@@ -222,15 +223,6 @@ update() {
     break;
 
     }
-
-}
-
-update() {
-
-    // Commit 1:
-    // Chưa làm gì ngoài render
-
-    this.render();
 
 }
 
