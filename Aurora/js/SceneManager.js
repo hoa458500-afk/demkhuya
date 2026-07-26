@@ -21,7 +21,11 @@ class SceneManager {
 
     this.fadeGift();
 
-    this.sky.classList.add("active");
+    setTimeout(() => {
+
+        this.sky.classList.add("active");
+
+    }, 1200);
 
 }
 

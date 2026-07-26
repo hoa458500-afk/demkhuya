@@ -59,6 +59,9 @@
 
     z-index:20;
 
+animation:
+    moonFade 1.5s ease forwards;
+
 }
 
 /* ==========================================
@@ -83,5 +86,443 @@
 #sky-scene.active{
 
     opacity:1;
+
+}
+
+/* ==========================================
+   Stars
+   ========================================== */
+
+.aurora-star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    opacity:0;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.7);
+
+    animation:
+        starFade 1.2s ease forwards,
+    auroraTwinkle 3s ease-in-out infinite 1.2s;
+
+}
+
+@keyframes auroraTwinkle{
+
+    0%,100%{
+
+        opacity:.2;
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        opacity:1;
+        transform:scale(1.6);
+
+    }
+
+}
+
+@keyframes moonFade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(15px) scale(.92);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes starFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:.35;
+
+    }
+
+}
+
+.shooting-star{
+
+    position:absolute;
+
+    width:140px;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            to left,
+            rgba(255,255,255,1),
+            rgba(255,255,255,0)
+        );
+
+    --shoot-angle:-30deg;
+    --shoot-x:-420px;
+    --shoot-y:220px;
+
+    animation:
+        shootingStar 1.2s linear forwards;
+
+}
+
+@keyframes shootingStar{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translate(0,0)
+            rotate(var(--shoot-angle));
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+            translate(
+                var(--shoot-x),
+                var(--shoot-y)
+            )
+            rotate(var(--shoot-angle));
+
+    }
+
+}
+
+/* ==========================================
+   Aurora Engine
+   Clouds
+   ========================================== */
+
+.cloud-wrapper{
+
+    position:absolute;
+
+    left:-700px;
+
+    width:min(34vw,520px);
+
+    pointer-events:none;
+
+    will-change:transform;
+
+    contain:layout paint;
+
+    animation-name:cloudMove;
+
+    animation-timing-function:linear;
+
+    animation-fill-mode:forwards;
+
+}
+
+.aurora-cloud{
+
+    width:100%;
+
+    display:block;
+
+    transform-origin:center;
+
+    will-change:transform;
+
+    animation-name:cloudFloat;
+
+    animation-timing-function:ease-in-out;
+
+    animation-iteration-count:infinite;
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:
+            translateX(calc(100vw + 2600px));
+
+    }
+
+}
+
+@keyframes cloudFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(var(--cloud-scale));
+
+    }
+
+    25%{
+
+        transform:
+            translateY(-4px)
+            scale(var(--cloud-scale));
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-7px)
+            scale(var(--cloud-scale));
+
+    }
+
+    75%{
+
+        transform:
+            translateY(-3px)
+            scale(var(--cloud-scale));
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0)
+            scale(var(--cloud-scale));
+
+    }
+
+}
+
+/* ==========================================
+   Aurora Engine
+   Milky Way
+   ========================================== */
+
+#milky-way{
+
+    position:absolute;
+
+    top:8%;
+    left:0%;
+
+    width:62%;
+    aspect-ratio:2 / 1;
+
+    background:
+        url("../assets/sky/milky-way.webp")
+        center / contain
+        no-repeat;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:10;
+
+    will-change:opacity;
+
+    animation:
+        milkyFade 8s ease forwards;
+
+}
+
+@keyframes milkyFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:.13;
+
+    }
+
+}
+
+.dust{
+
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    border-radius:50%;
+
+    background:white;
+
+    pointer-events:none;
+
+    animation:
+        dustFloat var(--dust-duration)
+        ease-in-out
+        infinite;
+
+    animation-delay:
+        var(--dust-delay);
+
+}
+
+@keyframes dustFloat{
+
+    0%{
+
+        transform:
+            translate(0,0);
+
+    }
+
+    50%{
+
+        transform:
+            translate(
+                var(--dust-x),
+                var(--dust-y)
+            );
+
+    }
+
+    100%{
+
+        transform:
+            translate(0,0);
+
+    }
+
+}
+
+#tree-layer{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:30;
+
+}
+
+#tree{
+
+    position:absolute;
+
+    left:-6%;
+
+    bottom:0;
+
+    height:102%;
+
+    width:auto;
+
+    transform-origin:left bottom;
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/* ==========================================
+   Tree Wind
+========================================== */
+
+#tree{
+
+    transform-origin: left bottom;
+
+    will-change: transform;
+
+}
+
+#tree.tree-wind{
+
+    animation: treeWind 11s ease-in-out infinite;
+
+}
+
+@keyframes treeWind{
+
+    0%{
+        transform: rotate(0deg);
+    }
+
+    25%{
+        transform: rotate(0.5deg);
+    }
+
+    55%{
+        transform: rotate(-0.7deg);
+    }
+
+    80%{
+        transform: rotate(.25deg);
+    }
+
+    100%{
+        transform: rotate(0deg);
+    }
+
+}
+
+/* ==========================================
+   Luna Moth
+========================================== */
+
+#luna-moth{
+
+    position:absolute;
+
+    width:34px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:35;
+
+    will-change:transform, opacity;
+
+    transition:
+transform 4s linear,
+opacity .8s ease;
 
 }

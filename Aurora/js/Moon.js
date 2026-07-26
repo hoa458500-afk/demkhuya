@@ -25,12 +25,14 @@ class Moon {
 
     create() {
 
-        this.element = document.createElement("div");
+    if (this.element) return;
 
-        this.element.id = "aurora-moon";
+    this.element = document.createElement("div");
 
-        this.container.appendChild(this.element);
+    this.element.id = "aurora-moon";
 
-    }
+    this.container.appendChild(this.element);
+
+}
 
 }

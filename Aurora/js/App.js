@@ -17,26 +17,33 @@ class App {
 
     start() {
 
-        console.clear();
+    console.clear();
 
-        console.log(
-            `%c${CONFIG.APP_NAME} - ${CONFIG.VERSION}`,
-            "color:#FFD66B;font-size:16px;font-weight:bold;"
-        );
+    console.log(
+        `%c${CONFIG.APP_NAME} - ${CONFIG.VERSION}`,
+        "color:#FFD66B;font-size:16px;font-weight:bold;"
+    );
 
-        this.giftBox = new GiftBox();
+    this.giftBox = new GiftBox();
 
-        this.sky = new Sky(
-    document.getElementById("sky-scene")
-);
+    this.sky = new Sky(
+        document.getElementById("sky-scene")
+    );
 
-this.sky.init();
+    this.sky.init();
 
-        console.log("✅ Aurora Started");
+    this.scene = new SceneManager();
 
-        this.scene = new SceneManager();
+    // Kết nối GiftBox với SceneManager
+    this.giftBox.onOpened = () => {
 
-    }
+        this.scene.showSky();
+
+    };
+
+    console.log("✅ Aurora Started");
+
+}
 
 }
 
