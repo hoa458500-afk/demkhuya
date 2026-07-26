@@ -12,39 +12,38 @@ class LunaMothManager {
 
     constructor(container) {
 
-        this.container = container;
+    this.container = container;
 
-        this.moth = null;
+    this.moth = null;
 
-        this.debug = true;
+    this.debug = true;
 
-        this.spawnTimer = null;
+    // Timers
+    this.spawnTimer = null;
+    this.flapTimer = null;
+    this.animationId = null;
 
-        this.step = 0;
+    // Position
+    this.x = -60;
+    this.y = 0;
+    this.baseY = 0;
 
-        this.flapTimer = null;
+    // Motion
+    this.speed = 0.9;
+    this.waveHeight = 12;
+    this.waveSpeed = 0.03;
+    this.time = 0;
 
-        this.x = -40;
-        this.y = 35;
-        this.angle = 0;
+    // Rotation
+    this.angle = 0;
 
-        this.speed = 0.8;
-
-        this.waveHeight = 12;
-
-        this.time = 0;
-
-        this.animationId = null;
-
-    }
+}
 
     init() {
 
     setTimeout(() => {
 
-        this.create();
-
-        this.show();
+        this.spawn();
 
     }, 1000);
 
@@ -56,11 +55,17 @@ scheduleSpawn() {
 
     this.spawnTimer = setTimeout(() => {
 
-        this.create();
-
-        this.show();
+        this.spawn();
 
     }, delay);
+
+}
+
+spawn() {
+
+    this.create();
+
+    this.show();
 
 }
 
@@ -76,15 +81,19 @@ scheduleSpawn() {
 
     this.container.appendChild(this.moth);
 
-this.x = -40;
-this.y = 35;
+    // Spawn ngoài mép trái
+    this.x = -60;
 
-this.render();
+    // Độ cao gốc
+    this.baseY = this.container.clientHeight * 0.35;
 
-this.moth.addEventListener(
-    "transitionend",
-    this.onTransitionEnd.bind(this)
-);
+    this.y = this.baseY;
+
+    this.angle = 0;
+
+    this.time = 0;
+
+    this.render();
 
 }
 
@@ -96,9 +105,7 @@ this.moth.addEventListener(
 
     this.startFlapping();
 
-    this.step = 1;
-
-    this.moveToP1();
+    this.startFlying();
 
 }
 
@@ -119,44 +126,12 @@ startFlapping() {
 
 }
 
-moveToP1() {
+startFlying() {
 
-    const w = this.container.clientWidth;
+    cancelAnimationFrame(this.animationId);
 
-    this.setPosition(w * 0.25, 30);
-
-}
-
-moveToP2() {
-
-    const w = this.container.clientWidth;
-
-    this.setPosition(w * 0.55, 25);
-
-}
-
-moveToP3() {
-
-    const w = this.container.clientWidth;
-
-    this.setPosition(w * 0.90, 35);
-
-}
-
-exit() {
-
-    const w = this.container.clientWidth;
-
-    this.setPosition(w + 100, 25);
-
-}
-
-setPosition(x, y) {
-
-    this.x = x;
-    this.y = y;
-
-    this.render();
+    this.animationId =
+        requestAnimationFrame(() => this.update());
 
 }
 
@@ -165,14 +140,45 @@ render() {
     if (!this.moth) return;
 
     this.moth.style.transform =
-        `translate(${this.x}px, ${this.y}vh)
+        `translate3d(${this.x}px, ${this.y}px, 0)
          rotate(${this.angle}deg)`;
 
 }
 
 update() {
 
+    if (!this.moth) return;
+
+    // Thời gian
+    this.time += this.waveSpeed;
+
+    // Bay sang phải
+    this.x += this.speed;
+
+    // Bay lượn
+    this.y =
+        this.baseY +
+        Math.sin(this.time) * this.waveHeight;
+
+    // Nghiêng theo quỹ đạo
+    this.angle =
+        Math.cos(this.time) * 6;
+
+    // Vẽ
     this.render();
+
+    // Ra khỏi màn hình
+    if (this.x >
+        this.container.clientWidth + 80) {
+
+        this.destroy();
+
+        return;
+
+    }
+
+    this.animationId =
+        requestAnimationFrame(() => this.update());
 
 }
 
@@ -190,40 +196,12 @@ update() {
 
     this.moth = null;
 
-    }
+    this.moth = null;
 
-    onTransitionEnd(e) {
+this.time = 0;
 
-    if (e.propertyName !== "transform") return;
-
-    switch (this.step) {
-
-        case 1:
-
-            this.step = 2;
-
-            this.moveToP2();
-
-            break;
-
-        case 2:
-
-            this.step = 3;
-
-            this.moveToP3();
-
-            break;
-
-        case 3:
-
-    this.step = 4;
-
-    this.exit();
-
-    break;
+this.angle = 0;
 
     }
-
-}
 
 }
