@@ -11,33 +11,52 @@ class Engine {
 
     constructor() {
 
-        this.scene = null;
-        this.running = false;
+    this.scene = null;
+    this.sky = null;
+    this.wind = null;
 
-    }
+    this.running = false;
+
+}
 
     start() {
 
-        if (this.running) {
-            return;
-        }
-
-        this.running = true;
-
-        this.scene = new SceneManager();
-
-        this.scene.start();
-
-        console.log("🚀 Engine Started");
-
+    if (this.running) {
+        return;
     }
+
+    this.running = true;
+
+    this.scene = new SceneManager();
+
+    this.sky = new Sky(
+        document.getElementById("sky-scene")
+    );
+
+    this.sky.init();
+
+    this.wind = new WindManager();
+    this.wind.init();
+
+    this.scene.start();
+
+    console.log("🚀 Engine Started");
+
+}
 
     stop() {
 
-        this.running = false;
+    if (this.wind) {
 
-        console.log("🛑 Engine Stopped");
+        this.wind.destroy();
+        this.wind = null;
 
     }
+
+    this.running = false;
+
+    console.log("🛑 Engine Stopped");
+
+}
 
 }

@@ -12,10 +12,18 @@
 
     background:
         radial-gradient(
-            circle at center,
-            #1A2550 0%,
-            #0D1738 45%,
-            #050A18 100%
+            circle at 50% 22%,
+            rgba(80,110,180,.22) 0%,
+            rgba(40,60,120,.12) 28%,
+            rgba(15,25,60,0) 55%
+        ),
+
+        linear-gradient(
+            to bottom,
+            #182B63 0%,
+            #0F1D48 35%,
+            #09142F 70%,
+            #040913 100%
         );
 
     opacity:0;
@@ -60,7 +68,26 @@
     z-index:20;
 
 animation:
-    moonFade 1.5s ease forwards;
+        moonFade 1.5s ease forwards,
+        moonGlow 8s ease-in-out infinite;
+
+        @keyframes moonGlow{
+
+    0%,100%{
+
+        box-shadow:
+            0 0 40px rgba(255,255,220,.18);
+
+    }
+
+    50%{
+
+        box-shadow:
+            0 0 55px rgba(255,255,220,.26);
+
+    }
+
+}
 
 }
 
@@ -240,11 +267,15 @@ animation:
 
     contain:layout paint;
 
+    transform:translateZ(0);
+
     animation-name:cloudMove;
 
     animation-timing-function:linear;
 
     animation-fill-mode:forwards;
+
+    opacity:.02;
 
 }
 
@@ -263,6 +294,10 @@ animation:
     animation-timing-function:ease-in-out;
 
     animation-iteration-count:infinite;
+
+    filter:
+        blur(14px)
+        brightness(.9);
 
 }
 
@@ -563,5 +598,108 @@ animation:
     will-change: transform;
 
      z-index: 30
+
+}
+
+#aurora-moon{
+
+    position:absolute;
+
+    top:10%;
+    right:12%;
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    background:
+        url("../assets/sky/moon.webp")
+        center / cover
+        no-repeat;
+
+    box-shadow:none;
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    z-index:20;
+
+    animation:
+        moonFade 1.5s ease forwards;
+
+}
+
+/* ==========================================
+   Moon Atmosphere
+========================================== */
+
+#moon-atmosphere{
+
+    position:absolute;
+
+    top:10%;
+right:12%;
+
+transform:translate(50px, -50px);
+
+    width:700px;
+height:700px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:18;
+
+   background:
+radial-gradient(
+
+circle,
+
+rgba(255,255,255,0) 0%,
+
+rgba(255,255,255,.015) 20%,
+
+rgba(180,210,255,.02) 45%,
+
+rgba(120,150,220,.01) 70%,
+
+transparent 100%
+
+);
+
+    filter: blur(72px);
+
+}#moon-atmosphere{
+
+    position:absolute;
+
+    top:10%;
+    right:12%;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:18;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0) 0%,
+            rgba(255,255,255,.015) 20%,
+            rgba(180,210,255,.02) 45%,
+            rgba(120,150,220,.01) 70%,
+            transparent 100%
+        );
+
+    filter:blur(80px);
+
+    transform:translate(50px,-50px);
 
 }

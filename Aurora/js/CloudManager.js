@@ -20,10 +20,14 @@ class CloudManager {
     this.maxClouds = 7;
 
     this.images = [
-        "assets/clouds/cloud-1.webp",
-        "assets/clouds/cloud-2.webp",
-        "assets/clouds/cloud-3.webp"
-    ];
+
+    "assets/clouds/cloud-01.webp",
+
+    "assets/clouds/cloud-01.webp",
+
+    "assets/clouds/cloud-01.webp"
+
+];
 
 }
     init() {
@@ -46,7 +50,7 @@ class CloudManager {
 
             this.spawnCloud();
 
-        }, this.random(0, 18000));
+        }, this.random(1000,9000));
 
     }
 
@@ -71,6 +75,31 @@ class CloudManager {
     wrapper.style.animationDuration = `${layer.duration}s`;
 
     cloud.style.opacity = layer.opacity;
+
+    if (layer.name === "far") {
+
+    cloud.style.filter = "blur(18px) brightness(.9)";
+
+}
+
+else if (layer.name === "mid") {
+
+    cloud.style.filter = "blur(12px) brightness(.92)";
+
+}
+
+else {
+
+    cloud.style.filter = "blur(8px) brightness(.95)";
+
+}
+
+if (layer.name === "mid")
+    cloud.style.filter = "blur(12px)";
+
+if (layer.name === "near")
+    cloud.style.filter = "blur(8px)";
+
     cloud.style.setProperty("--cloud-scale", layer.scale);
     cloud.style.animationDuration = `${this.random(12, 20)}s`;
 
@@ -83,21 +112,37 @@ class CloudManager {
 
     const timer = setTimeout(() => {
 
-        this.timers.push(timer);
+    this.removeCloud(wrapper);
 
-        this.removeCloud(wrapper);
+    if (this.container) {
 
-        if (this.container) {
+        setTimeout(() => {
 
-            setTimeout(() => {
+            this.spawnCloud();
 
-                this.spawnCloud();
+        }, this.random(2000,7000));
 
-            }, this.random(2000, 7000));
+    }
 
-        }
+}, lifetime);
 
-    }, lifetime);
+this.timers.push(timer);
+
+    switch (layer.name) {
+
+    case "far":
+        wrapper.style.zIndex = 19;
+        break;
+
+    case "mid":
+        wrapper.style.zIndex = 21;
+        break;
+
+    case "near":
+        wrapper.style.zIndex = 22;
+        break;
+
+}
 
 }
 
@@ -119,77 +164,73 @@ class CloudManager {
 
     randomLayer() {
 
-        const roll = Math.random();
+    const roll = Math.random();
 
-        if (roll < 0.30) {
-
-            return {
-
-                name: "far",
-
-                scale: 1.45,
-
-                opacity: 0.06,
-
-                duration: 135
-
-            };
-
-        }
-
-        if (roll < 0.75) {
-
-            return {
-
-                name: "mid",
-
-                scale: 1.05,
-
-                opacity: 0.11,
-
-                duration: 90
-
-            };
-
-        }
+    if (roll < 0.35) {
 
         return {
 
-            name: "near",
+    name: "far",
 
-            scale: 0.75,
+    scale: 0.25,
 
-            opacity: 0.18,
+    opacity: 0.025,
 
-            duration: 55
+    duration: 260
+
+};
+
+    }
+
+    if (roll < 0.80) {
+
+        return {
+
+            name: "mid",
+
+            scale: 0.40,
+opacity: 0.045,
+duration: 220
 
         };
 
     }
 
+    return {
+
+        name: "near",
+
+        scale: 0.55,
+opacity: 0.065,
+duration: 170
+
+    };
+
+}
+
     randomTop(layer) {
 
-        switch (layer) {
+    switch (layer) {
 
-            case "far":
+        case "far":
 
-                return this.random(3,18);
+    return this.random(2,8);
 
-            case "mid":
+case "mid":
 
-                return this.random(12,32);
+    return this.random(6,14);
 
-            case "near":
+case "near":
 
-                return this.random(22,46);
+    return this.random(10,18);
 
-            default:
+        default:
 
-                return 20;
-
-        }
+            return 12;
 
     }
+
+}
 
     randomImage() {
 

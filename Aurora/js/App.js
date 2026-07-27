@@ -26,12 +26,6 @@ this.engine = null;
 
     this.giftBox = new GiftBox();
 
-    this.sky = new Sky(
-        document.getElementById("sky-scene")
-    );
-
-    this.sky.init();
-
     this.engine = new Engine();
 
     // Kết nối GiftBox với SceneManager

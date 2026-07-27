@@ -13,7 +13,6 @@ class MessageManager {
     this.container = container;
     this.message = null;
     this.hideTimer = null;
-    this.hideTimer = null;
 
 }
 
@@ -25,8 +24,6 @@ class MessageManager {
     this.message = null;
 
 }
-
-clearTimeout(this.hideTimer);
 
 clearTimeout(this.hideTimer);
 
@@ -46,9 +43,11 @@ this.message.innerHTML = lines
 
         requestAnimationFrame(() => {
 
-            this.message.classList.add("show");
+    if (!this.message) return;
 
-        });
+    this.message.classList.add("show");
+
+});
 
         this.hideTimer = setTimeout(() => {
 
