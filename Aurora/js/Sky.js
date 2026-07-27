@@ -28,6 +28,10 @@ class Sky {
 
         this.lunaMoth = null;
 
+        this.firefly = null;
+
+        this.bird = null;
+
     }
 
     init() {
@@ -85,6 +89,14 @@ this.lunaMoth = new LunaMothManager(this.container);
 
 this.lunaMoth.init();
 
+this.firefly = new FireflyManager(this.container);
+
+this.firefly.init();
+
+this.bird = new BirdManager(this.container);
+
+this.bird.init();
+
 }
 
     createMoon() {
@@ -133,13 +145,21 @@ destroy() {
 
     this.shootingStars?.destroy();
 
+    this.firefly?.destroy();
+
+    this.lunaMoth?.destroy();
+
+    this.treeWind?.destroy();
+
+    this.bird?.destroy();
+
     if (this.dust) {
 
-    this.dust.destroy();
+        this.dust.destroy();
 
-    this.dust = null;
+        this.dust = null;
 
-}
+    }
 
 }
 

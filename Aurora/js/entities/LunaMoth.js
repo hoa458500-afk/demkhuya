@@ -1,8 +1,10 @@
 class LunaMoth {
 
-    constructor(container) {
+    constructor(container, onDestroy = null) {
 
     this.container = container;
+
+    this.onDestroy = onDestroy;
 
     this.moth = null;
 
@@ -19,13 +21,15 @@ class LunaMoth {
     this.baseY = 0;
 
     // Motion
-    this.speed = 0.9;
-    this.waveHeight = 12;
-    this.waveSpeed = 0.03;
-    this.time = 0;
+this.size = 34;
+this.speed = 0.9;
+this.waveHeight = 12;
+this.waveSpeed = 0.03;
+this.time = 0;
 
-    // Rotation
-    this.angle = 0;
+// Rotation
+this.angle = 0;
+this.maxAngle = 8;
 
 }
 
@@ -33,11 +37,15 @@ create() {
 
     this.moth = document.createElement("img");
 
-    this.moth.id = "luna-moth";
+    this.moth.className = "luna-moth";
 
     this.moth.src = "assets/moth/luna-moth-open.webp";
 
     this.moth.alt = "Luna Moth";
+
+    this.size = 28 + Math.random() * 10;
+
+    this.moth.style.width = `${this.size}px`;
 
     this.container.appendChild(this.moth);
 
@@ -45,7 +53,13 @@ create() {
     this.x = -60;
 
     this.speed =
-    0.7 + Math.random() * 0.5;
+    1.2 - (this.size - 28) * 0.03;
+
+    this.waveHeight =
+    10 + Math.random() * 8;
+
+    this.maxAngle =
+    6 + Math.random() * 6;
 
     // Độ cao gốc
     this.baseY =
@@ -88,7 +102,10 @@ this.y =
 
     // Nghiêng theo quỹ đạo
     const tilt =
-    Math.cos(this.time) * 8;
+Math.cos(this.time) *
+this.maxAngle;
+
+this.angle = tilt;
 
 this.angle = tilt;
 
@@ -141,6 +158,12 @@ destroy() {
     this.time = 0;
     this.angle = 0;
 
+    if (this.onDestroy) {
+
+    this.onDestroy(this);
+
+}
+
 }
 
 show() {
@@ -167,7 +190,7 @@ startFlapping() {
             ? "assets/moth/luna-moth-close.webp"
             : "assets/moth/luna-moth-open.webp";
 
-    }, 120);
+    }, 180 + Math.random() * 120);
 
 }
 

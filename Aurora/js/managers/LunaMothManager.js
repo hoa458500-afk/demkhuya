@@ -18,36 +18,72 @@ class LunaMothManager {
 
         this.spawnTimer = null;
 
+        this.moths = [];
+
     }
 
     init() {
 
-        setTimeout(() => {
+    this.spawn();
 
-            this.spawn();
+    this.scheduleSpawn();
 
-        }, 1000);
-
-    }
+}
 
     scheduleSpawn() {
 
-        const delay = this.debug ? 1000 : 60000;
+    const delay =
+        15000 + Math.random() * 20000;
 
-        this.spawnTimer = setTimeout(() => {
+    this.spawnTimer = setTimeout(() => {
 
-            this.spawn();
+        this.spawn();
 
-        }, delay);
+        this.scheduleSpawn();
 
-    }
+    }, delay);
+
+}
 
     spawn() {
 
-        const moth = new LunaMoth(this.container);
+    if (this.moths.length >= 3) {
 
-        moth.create();
+        return;
 
     }
+
+    const moth = new LunaMoth(
+
+        this.container,
+
+        (deadMoth) => {
+
+            this.moths =
+                this.moths.filter(
+                    m => m !== deadMoth
+                );
+
+        }
+
+    );
+
+    moth.create();
+
+    this.moths.push(moth);
+
+}
+
+destroy() {
+
+    clearTimeout(this.spawnTimer);
+
+    this.spawnTimer = null;
+
+    this.moths.forEach(m => m.destroy());
+
+    this.moths = [];
+
+}
 
 }

@@ -10,8 +10,8 @@ class App {
     constructor() {
 
     this.giftBox = null;
-    this.sky = null;
-    this.scene = null;
+this.sky = null;
+this.engine = null;
 
 }
 
@@ -32,14 +32,14 @@ class App {
 
     this.sky.init();
 
-    this.scene = new SceneManager();
+    this.engine = new Engine();
 
     // Kết nối GiftBox với SceneManager
     this.giftBox.onOpened = () => {
 
-        this.scene.showSky();
+    this.engine.start();
 
-    };
+};
 
     console.log("✅ Aurora Started");
 

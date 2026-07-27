@@ -507,11 +507,9 @@ animation:
    Luna Moth
 ========================================== */
 
-#luna-moth{
+.luna-moth{
 
     position:absolute;
-
-    width:34px;
 
     opacity:0;
 
@@ -523,5 +521,47 @@ animation:
 
     transition:
     opacity .8s ease;
+
+}
+
+.firefly {
+
+    position: absolute;
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ffe97a;
+
+    box-shadow:
+        0 0 8px #ffe97a,
+        0 0 18px #ffe97a;
+
+    pointer-events: none;
+
+    z-index: 30;
+
+}
+
+/* ==========================================
+   Bird
+========================================== */
+
+.bird {
+
+    position: absolute;
+
+    width: 64px;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+
+    will-change: transform;
+
+     z-index: 30
 
 }

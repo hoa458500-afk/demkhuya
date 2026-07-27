@@ -29,6 +29,12 @@ class SceneManager {
 
 }
 
+start() {
+
+    this.showSky();
+
+}
+
 fadeGift() {
 
         const gift = document.getElementById("gift-container");
