@@ -46,8 +46,6 @@ class Engine {
 
     this.message = new MessageManager(skyContainer);
 
-    window.auroraMessage = this.message;
-
     this.wind = new WindManager();
     this.wind.init();
 

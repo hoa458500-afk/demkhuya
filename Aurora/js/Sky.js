@@ -223,21 +223,4 @@ createTree() {
 
 }
 
-createLastFirefly() {
-
-    if (this.lastFirefly) return;
-
-
-    this.lastFirefly =
-        new LastFirefly(
-            this.container,
-            window.auroraMessage
-        );
-
-
-    this.lastFirefly.create();
-
-
-}
-
 }

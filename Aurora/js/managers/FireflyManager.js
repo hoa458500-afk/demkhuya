@@ -136,11 +136,15 @@ class FireflyManager {
 
         this.animationId = null;
 
-        this.fireflies.forEach(firefly => {
+        this.fireflies.forEach((firefly, index) => {
 
-            firefly.startScatter();
+    setTimeout(() => {
 
-        });
+        firefly.startScatter();
+
+    }, index * 50);
+
+});
 
         this.serenityRunning = false;
 

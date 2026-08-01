@@ -95,15 +95,7 @@ class HiddenMomentManager {
                 // Đom đóm tản ra
                 this.sky.firefly.startScatter();
 
-
-               setTimeout(() => {
-
-               this.sky.createLastFirefly();
-
-              }, 5000);
-
-
-              this.serenityRunning = false;
+                this.serenityRunning = false;
 
                 console.log("✨ Serenity Finished");
 
