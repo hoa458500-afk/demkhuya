@@ -123,20 +123,19 @@ createCloud(left) {
 
     switch (layer.name) {
 
-        case "far":
-            wrapper.style.zIndex = 18;
-            break;
+    case "far":
+    wrapper.style.zIndex = 21;
+    break;
 
-        case "mid":
-            wrapper.style.zIndex =
-                Math.random() < 0.5 ? 20 : 30;
-            break;
+case "mid":
+    wrapper.style.zIndex = 22;
+    break;
 
-        case "near":
-            wrapper.style.zIndex = 31;
-            break;
+case "near":
+    wrapper.style.zIndex = 23;
+    break;
 
-    }
+}
 
     wrapper.appendChild(cloud);
     this.container.appendChild(wrapper);
@@ -213,7 +212,7 @@ createCloud(left) {
 
     scale: 0.25,
 
-    opacity: 0.10,
+    opacity: 0.12,
 
     duration: 260
 
@@ -228,7 +227,7 @@ createCloud(left) {
             name: "mid",
 
             scale: 0.40,
-opacity: 0.16,
+opacity: 0.18,
 duration: 220
 
         };
@@ -240,7 +239,7 @@ duration: 220
         name: "near",
 
         scale: 0.55,
-opacity: 0.22,
+opacity: 0.25,
 duration: 170
 
     };

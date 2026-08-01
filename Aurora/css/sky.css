@@ -61,14 +61,12 @@
 
     background:
         radial-gradient(
-            circle,
-            #F7F5EE 0%,
-            #EAE6DA 70%,
-            #CFC9BC 100%
+            circle at 35% 35%,
+            #FCFBF6 0%,
+            #F3F0E7 28%,
+            #E9E5DA 62%,
+            #D3CEC3 100%
         );
-
-    box-shadow:
-        0 0 40px rgba(255,255,220,.18);
 
     opacity:0;
 
@@ -76,27 +74,117 @@
 
     z-index:20;
 
-animation:
+    box-shadow:
+        0 0 18px rgba(255,255,255,.28),
+        0 0 45px rgba(220,230,255,.16),
+        0 0 90px rgba(180,205,255,.08);
+
+    animation:
         moonFade 1.5s ease forwards,
-        moonGlow 8s ease-in-out infinite;
+        moonGlow 16s ease-in-out infinite;
 
-        @keyframes moonGlow{
+}
 
-    0%,100%{
+#aurora-moon::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(circle at 32% 28%,
+            rgba(255,255,255,.22) 0%,
+            transparent 18%),
+
+        radial-gradient(circle at 62% 38%,
+            rgba(180,180,180,.12) 0%,
+            transparent 16%),
+
+        radial-gradient(circle at 40% 70%,
+            rgba(190,190,190,.10) 0%,
+            transparent 20%),
+
+        radial-gradient(circle at 72% 68%,
+            rgba(170,170,170,.08) 0%,
+            transparent 15%);
+
+    opacity:.55;
+
+    mix-blend-mode:soft-light;
+
+    pointer-events:none;
+
+}
+
+#aurora-moon::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:10%;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(circle at 30% 35%,
+            rgba(120,120,120,.12),
+            transparent 10%),
+
+        radial-gradient(circle at 55% 55%,
+            rgba(100,100,100,.10),
+            transparent 12%),
+
+        radial-gradient(circle at 68% 25%,
+            rgba(150,150,150,.08),
+            transparent 9%),
+
+        radial-gradient(circle at 42% 78%,
+            rgba(110,110,110,.10),
+            transparent 11%);
+
+    filter:blur(2px);
+
+    opacity:.45;
+
+    pointer-events:none;
+
+}
+
+@keyframes moonGlow{
+
+    0%{
 
         box-shadow:
-            0 0 40px rgba(255,255,220,.18);
+            0 0 18px rgba(255,255,255,.28),
+            0 0 45px rgba(220,230,255,.16),
+            0 0 90px rgba(180,205,255,.08);
 
     }
 
     50%{
 
         box-shadow:
-            0 0 55px rgba(255,255,220,.26);
+            0 0 26px rgba(255,255,255,.36),
+            0 0 60px rgba(220,230,255,.20),
+            0 0 120px rgba(180,205,255,.12);
 
     }
 
-}
+    100%{
+
+        box-shadow:
+            0 0 18px rgba(255,255,255,.28),
+            0 0 45px rgba(220,230,255,.16),
+            0 0 90px rgba(180,205,255,.08);
+
+    }
 
 }
 
@@ -378,41 +466,120 @@ animation:
 
     position:absolute;
 
-    top:8%;
-    left:0%;
+    left:-12%;
+    top:-6%;
 
-    width:62%;
-    aspect-ratio:2 / 1;
+    width:120%;
+    height:52%;
 
-    background:
-        url("../assets/sky/milky-way.webp")
-        center / contain
-        no-repeat;
-
-    opacity:0;
+    overflow:hidden;
 
     pointer-events:none;
 
     z-index:10;
 
-    will-change:opacity;
-
-    animation:
-        milkyFade 8s ease forwards;
+    transform:rotate(-14deg);
 
 }
 
-@keyframes milkyFade{
+#milky-way::before{
 
-    from{
+    content:"";
 
-        opacity:0;
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        ellipse at 20% 45%,
+
+        rgba(255,255,255,.08),
+
+        transparent 60%
+
+    ),
+
+    radial-gradient(
+
+        ellipse at 55% 40%,
+
+        rgba(170,205,255,.06),
+
+        transparent 65%
+
+    ),
+
+    radial-gradient(
+
+        ellipse at 80% 60%,
+
+        rgba(255,255,255,.05),
+
+        transparent 70%
+
+    );
+
+    filter:blur(70px);
+
+}
+
+#milky-way::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+
+        ellipse,
+
+        rgba(255,255,255,.06),
+
+        transparent 70%
+
+    );
+
+    filter:blur(120px);
+
+}
+
+.milky-star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation:
+
+        milkyTwinkle
+        6s ease-in-out infinite;
+
+}
+
+@keyframes milkyTwinkle{
+
+    0%,100%{
+
+        opacity:.08;
+
+        transform:scale(1);
 
     }
 
-    to{
+    50%{
 
-        opacity:.13;
+        opacity:.25;
+
+        transform:scale(1.6);
 
     }
 
@@ -479,7 +646,7 @@ animation:
 
     pointer-events:none;
 
-    z-index:30;
+    z-index:40;
 
 }
 

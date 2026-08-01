@@ -63,9 +63,9 @@ class FireflyManager {
         console.log("✨ Fireflies gathering...");
 
         const centerX = this.container.clientWidth * 0.5;
-        const centerY = this.container.clientHeight * 0.42;
+        const centerY = this.container.clientHeight * 0.50;
 
-        const radius = 40;
+        const radius = 30;
 
         const total = this.fireflies.length;
 
