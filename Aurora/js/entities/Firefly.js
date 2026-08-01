@@ -16,9 +16,17 @@ class Firefly {
 
         this.firefly = null;
 
-        this.debug = true;
+        this.animationId = null;
 
-        this.active = false;
+        this.mode = "NORMAL";
+
+        this.targetX = 0;
+        this.targetY = 0;
+
+        this.gatherComplete = false;
+
+        this.gatherSpeed =
+    0.006 + Math.random() * 0.006;
 
         // Position
 this.x = 0;
@@ -28,12 +36,16 @@ this.baseX = 0;
 this.baseY = 0;
 
 // Motion
-this.time = 0;
-this.waveSpeed = 0.02;
-this.waveWidth = 12;
-this.waveHeight = 8;
+this.time =
+    Math.random() * Math.PI * 2;
+this.waveSpeed =
+    0.015 + Math.random() * 0.015;
 
-this.animationId = null;
+this.waveWidth =
+    8 + Math.random() * 10;
+
+this.waveHeight =
+    6 + Math.random() * 8;
 
 this.glowTime = Math.random() * Math.PI * 2;
 
@@ -64,31 +76,80 @@ this.render();
 
 }
 
+start() {
+
+    cancelAnimationFrame(this.animationId);
+
+    this.update();
+
+}
+
     update() {
 
-        if (!this.firefly) return;
+    if (!this.firefly) return;
+
+    switch (this.mode) {
+
+        case "GATHER":
+            this.updateGather();
+            break;
+
+        default:
+            this.updateNormal();
+            break;
+
+    }
+
+    this.render();
+
+    this.animationId =
+        requestAnimationFrame(() => this.update());
+
+}
+
+updateNormal() {
 
     this.time += this.waveSpeed;
 
     this.glowTime += this.glowSpeed;
 
-const glow =
-    0.35 +
-    (Math.sin(this.glowTime) + 1) * 0.325;
+    // Drift rất chậm
+    this.baseX +=
+        Math.sin(this.time * 0.03) * 0.08;
 
-this.firefly.style.opacity = glow;
+    this.baseY +=
+        Math.cos(this.time * 0.02) * 0.05;
+
+    // Giới hạn trong màn hình
+    this.baseX = Math.max(
+        20,
+        Math.min(
+            this.baseX,
+            this.container.clientWidth - 20
+        )
+    );
+
+    this.baseY = Math.max(
+        this.container.clientHeight * 0.5,
+        Math.min(
+            this.baseY,
+            this.container.clientHeight - 20
+        )
+    );
+
+    const glow =
+        0.30 +
+        (Math.sin(this.glowTime) + 1) * 0.35;
+
+    this.firefly.style.opacity = glow;
 
     this.x =
         this.baseX +
-        Math.sin(this.time) *
-        this.waveWidth;
+        Math.sin(this.time) * this.waveWidth;
 
     this.y =
         this.baseY +
-        Math.cos(this.time * 0.8) *
-        this.waveHeight;
-
-    this.render();
+        Math.cos(this.time * 0.8) * this.waveHeight;
 
 }
 
@@ -101,6 +162,39 @@ this.firefly.style.opacity = glow;
 
 }
 
+startGather(x, y) {
+
+    this.mode = "GATHER";
+
+    this.targetX = x;
+    this.targetY = y;
+
+}
+
+startScatter() {
+
+    this.mode = "NORMAL";
+
+    // Chọn lại một vị trí ngẫu nhiên trên màn hình
+    this.baseX = Math.random() * window.innerWidth;
+    this.baseY = Math.random() * window.innerHeight;
+
+    // Đổi hướng bay ngẫu nhiên
+    this.angle = Math.random() * Math.PI * 2;
+
+}
+
+isGathered() {
+
+    if (this.mode !== "GATHER") return false;
+
+    const dx = this.targetX - this.baseX;
+    const dy = this.targetY - this.baseY;
+
+    return Math.hypot(dx, dy) < 4;
+
+}
+
     destroy() {
 
     cancelAnimationFrame(this.animationId);
@@ -110,19 +204,40 @@ this.firefly.style.opacity = glow;
     if (this.firefly) {
 
         this.firefly.remove();
-
         this.firefly = null;
 
     }
 
 }
 
-    startFloating() {
+updateGather() {
 
-    cancelAnimationFrame(this.animationId);
+    const dx = this.targetX - this.baseX;
+    const dy = this.targetY - this.baseY;
 
-    this.animationId =
-        requestAnimationFrame(() => this.update());
+    let speed = this.gatherSpeed;
+
+    this.baseX += dx * speed;
+    this.baseY += dy * speed;
+
+    this.time += this.waveSpeed;
+    this.glowTime += this.glowSpeed;
+
+    const glow =
+        0.45 +
+        (Math.sin(this.glowTime) + 1) * 0.30;
+
+    this.firefly.style.opacity = glow;
+
+    const sway = 0.5;
+
+    this.x =
+        this.baseX +
+        Math.sin(this.time) * sway;
+
+    this.y =
+        this.baseY +
+        Math.cos(this.time * 0.8) * sway;
 
 }
 

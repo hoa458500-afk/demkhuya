@@ -19,8 +19,8 @@ class GiftBox {
     this.particleManager = new ParticleManager(this.box);
 
     this.messageManager = new MessageManager(
-        document.getElementById("intro-scene")
-    );
+    document.getElementById("sky-scene")
+);
 
     this.init();
 
@@ -54,20 +54,22 @@ class GiftBox {
 
         this.particleManager.emit();
 
-        setTimeout(() => {
-
-    this.messageManager.show(
-`Trong này có cả một bầu trời...
-đang đợi bà vào ngắm này. 🌙`
-    );
-
-}, CONFIG.message.delay);
-
+// Khởi động Aurora
 if (typeof this.onOpened === "function") {
 
     this.onOpened();
 
 }
+
+// Hiện lời nhắn sau 300ms
+setTimeout(() => {
+
+    this.messageManager.show(
+`Tặng bà một
+bầu trời đêm thu nhỏ này.`
+    );
+
+}, 300);
 
         // Các bước tiếp theo của Build002 sẽ được
         // bổ sung ở những lần sau:

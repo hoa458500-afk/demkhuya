@@ -51,6 +51,22 @@ class StarsManager {
         star.style.width = `${size}px`;
         star.style.height = `${size}px`;
 
+        const color = Math.random();
+
+if (color < 0.90) {
+
+    star.style.background = "#ffffff";
+
+} else if (color < 0.97) {
+
+    star.style.background = "#dfe8ff";
+
+} else {
+
+    star.style.background = "#fff4cf";
+
+}
+
         star.style.animationDelay =
             `${Math.random() * 5}s`;
 
@@ -65,10 +81,13 @@ class StarsManager {
 
     randomPosition(star) {
 
-        star.style.left = `${Math.random() * 100}%`;
-        star.style.top = `${Math.random() * 100}%`;
+    star.style.left = `${Math.random() * 100}%`;
 
-    }
+    const y = Math.pow(Math.random(), 1.6) * 100;
+
+    star.style.top = `${y}%`;
+
+}
 
     randomSize() {
 

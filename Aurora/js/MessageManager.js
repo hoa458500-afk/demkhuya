@@ -34,9 +34,9 @@ clearTimeout(this.hideTimer);
         const lines = text.split("\n");
 
 this.message.innerHTML = lines
-    .map((line, index) =>
-        `<span class="message-line" style="animation-delay:${index * 0.35}s">${line}</span>`
-    )
+    .map(line =>
+    `<span class="message-line">${line}</span>`
+)
     .join("");
 
         this.container.appendChild(this.message);

@@ -11,28 +11,41 @@ class ShootingStarManager {
     constructor(container) {
 
     this.container = container;
+    this.running = false;
     this.timer = null;
 
 }
 
     init() {
 
-        this.schedule();
+    if (this.running) return;
 
-    }
+    this.running = true;
+
+    this.schedule();
+
+}
 
     schedule() {
+
+    if (!this.running) return;
+
+    clearTimeout(this.timer);
 
     const delay =
         18000 + Math.random() * 27000;
 
     this.timer = setTimeout(() => {
 
+        if (!this.running) return;
+
         this.spawn();
 
         if (Math.random() < 0.10) {
 
             setTimeout(() => {
+
+                if (!this.running) return;
 
                 this.spawn();
 
@@ -47,6 +60,8 @@ class ShootingStarManager {
 }
 
     spawn() {
+
+    if (!this.running) return;
 
     if (!this.container) return;
 
@@ -95,15 +110,23 @@ star.style.setProperty(
 
     star.addEventListener("animationend", () => {
 
+    if (star.isConnected) {
+
         star.remove();
 
-    });
+    }
+
+}, { once: true });
 
 }
 
     destroy() {
 
+    this.running = false;
+
     clearTimeout(this.timer);
+
+    this.timer = null;
 
 }
 

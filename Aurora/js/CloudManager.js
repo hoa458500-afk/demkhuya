@@ -13,28 +13,54 @@ class CloudManager {
 
     this.container = container;
 
+    this.running = false;
+
     this.clouds = [];
 
     this.timers = [];   // <-- thêm lại dòng này
 
     this.maxClouds = 7;
 
-    this.images = [
+    this.images = {
 
-    "assets/clouds/cloud-01.webp",
+    far: [
 
-    "assets/clouds/cloud-01.webp",
+        "assets/clouds/cloud-01.webp",
+        "assets/clouds/cloud-05.webp"
 
-    "assets/clouds/cloud-01.webp"
+    ],
 
-];
+    mid: [
+
+        "assets/clouds/cloud-01.webp",
+        "assets/clouds/cloud-02.webp"
+
+    ],
+
+    near: [
+
+        "assets/clouds/cloud-02.webp",
+        "assets/clouds/cloud-03.webp",
+        "assets/clouds/cloud-06.webp"
+
+    ],
+
+    rare: [
+
+        "assets/clouds/cloud-04.webp"
+
+    ]
+
+};
 
 }
     init() {
 
+    if (this.running) return;
+
     if (!this.container) return;
 
-    this.destroy();
+    this.running = true;
 
     this.spawnInitialClouds();
 
@@ -44,105 +70,118 @@ class CloudManager {
 
     for (let i = 0; i < this.maxClouds; i++) {
 
-        setTimeout(() => {
+    const timer = setTimeout(() => {
 
-            if (!this.container) return;
+        if (!this.container) return;
 
-            this.spawnCloud();
+        this.spawnCloud();
 
-        }, this.random(1000,9000));
+    }, this.random(1000, 9000));
 
-    }
+    this.timers.push(timer);
 
 }
 
-    spawnCloud() {
+}
 
-    if (!this.container) return;
+createCloud(left) {
 
     const wrapper = document.createElement("div");
     wrapper.className = "cloud-wrapper";
 
+    const layer = this.randomLayer();
+
     const cloud = document.createElement("img");
     cloud.className = "aurora-cloud";
-    cloud.src = this.randomImage();
-
-    const layer = this.randomLayer();
+    cloud.src = this.randomImage(layer.name);
 
     wrapper.dataset.layer = layer.name;
     wrapper.style.top = `${this.randomTop(layer.name)}%`;
-    wrapper.style.left = "-700px";
+    wrapper.style.left = `${left}px`;
     wrapper.style.animationDuration = `${layer.duration}s`;
 
     cloud.style.opacity = layer.opacity;
 
     if (layer.name === "far") {
 
-    cloud.style.filter = "blur(18px) brightness(.9)";
+        cloud.style.filter = "blur(12px) brightness(1)";
 
-}
+    }
+    else if (layer.name === "mid") {
 
-else if (layer.name === "mid") {
+        cloud.style.filter = "blur(8px) brightness(1)";
 
-    cloud.style.filter = "blur(12px) brightness(.92)";
+    }
+    else {
 
-}
+        cloud.style.filter = "blur(5px) brightness(1.05)";
 
-else {
-
-    cloud.style.filter = "blur(8px) brightness(.95)";
-
-}
-
-if (layer.name === "mid")
-    cloud.style.filter = "blur(12px)";
-
-if (layer.name === "near")
-    cloud.style.filter = "blur(8px)";
+    }
 
     cloud.style.setProperty("--cloud-scale", layer.scale);
     cloud.style.animationDuration = `${this.random(12, 20)}s`;
+
+    switch (layer.name) {
+
+        case "far":
+            wrapper.style.zIndex = 18;
+            break;
+
+        case "mid":
+            wrapper.style.zIndex =
+                Math.random() < 0.5 ? 20 : 30;
+            break;
+
+        case "near":
+            wrapper.style.zIndex = 31;
+            break;
+
+    }
 
     wrapper.appendChild(cloud);
     this.container.appendChild(wrapper);
 
     this.clouds.push(wrapper);
 
+    return {
+        wrapper,
+        layer
+    };
+
+}
+
+    spawnCloud() {
+
+    if (!this.running) return;
+
+    if (!this.container) return;
+
+    const {
+        wrapper,
+        layer
+    } = this.createCloud(-700);
+
     const lifetime = layer.duration * 1000;
 
     const timer = setTimeout(() => {
 
-    this.removeCloud(wrapper);
+        this.removeCloud(wrapper);
 
-    if (this.container) {
+        if (this.container) {
 
-        setTimeout(() => {
+            setTimeout(() => {
 
-            this.spawnCloud();
+                if (!this.running) return;
 
-        }, this.random(2000,7000));
+                this.spawnCloud();
 
-    }
+            }, this.random(2000, 7000));
 
-}, lifetime);
+        }
 
-this.timers.push(timer);
+    }, lifetime);
 
-    switch (layer.name) {
-
-    case "far":
-        wrapper.style.zIndex = 19;
-        break;
-
-    case "mid":
-        wrapper.style.zIndex = 21;
-        break;
-
-    case "near":
-        wrapper.style.zIndex = 22;
-        break;
-
-}
+    this.timers.push(timer);
 
 }
 
@@ -174,7 +213,7 @@ this.timers.push(timer);
 
     scale: 0.25,
 
-    opacity: 0.025,
+    opacity: 0.10,
 
     duration: 260
 
@@ -189,7 +228,7 @@ this.timers.push(timer);
             name: "mid",
 
             scale: 0.40,
-opacity: 0.045,
+opacity: 0.16,
 duration: 220
 
         };
@@ -201,7 +240,7 @@ duration: 220
         name: "near",
 
         scale: 0.55,
-opacity: 0.065,
+opacity: 0.22,
 duration: 170
 
     };
@@ -232,19 +271,15 @@ case "near":
 
 }
 
-    randomImage() {
+    randomImage(layerName) {
 
-        return this.images[
+    const pool = this.images[layerName] ?? this.images.mid;
 
-            Math.floor(
+    return pool[
+        Math.floor(Math.random() * pool.length)
+    ];
 
-                Math.random() * this.images.length
-
-            )
-
-        ];
-
-    }
+}
 
     random(min, max) {
 
@@ -253,6 +288,8 @@ case "near":
     }
 
     destroy() {
+
+    this.running = false;
 
     this.timers.forEach(clearTimeout);
     this.timers.length = 0;

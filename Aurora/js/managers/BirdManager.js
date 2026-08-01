@@ -14,17 +14,23 @@ class BirdManager {
 
         this.container = container;
 
-        this.bird = null;
+this.running = false;
 
-        this.spawnTimer = null;
+this.bird = null;
+
+this.spawnTimer = null;
 
     }
 
     init() {
 
-        this.scheduleSpawn();
+    if (this.running) return;
 
-    }
+    this.running = true;
+
+    this.scheduleSpawn();
+
+}
 
     create() {
 
@@ -32,22 +38,27 @@ class BirdManager {
 
     scheduleSpawn() {
 
+        if (!this.running) return;
+
         clearTimeout(this.spawnTimer);
 
         const delay =
             45000 +
             Math.random() * 45000;
 
-        this.spawnTimer =
-            setTimeout(() => {
+        this.spawnTimer = setTimeout(() => {
 
-                this.spawn();
+    if (!this.running) return;
 
-            }, delay);
+    this.spawn();
+
+}, delay);
 
     }
 
     spawn() {
+
+        if (!this.running) return;
 
         if (this.bird) return;
 
@@ -88,14 +99,16 @@ class BirdManager {
 
     destroy() {
 
-        clearTimeout(this.spawnTimer);
+    this.running = false;
 
-        this.spawnTimer = null;
+    clearTimeout(this.spawnTimer);
 
-        this.bird?.destroy();
+    this.spawnTimer = null;
 
-        this.bird = null;
+    this.bird?.destroy();
 
-    }
+    this.bird = null;
+
+}
 
 }

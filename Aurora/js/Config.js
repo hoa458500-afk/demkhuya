@@ -42,11 +42,19 @@ const CONFIG = {
 
     message: {
 
-        delay: 1800,
+    delay: 1800,
 
-        duration: 3000
+    duration: 3000,
 
-    },
+    serenity: {
+
+        text:
+`Mong nơi này...
+ giúp bà thấy nhẹ lòng hơn một chút`
+
+    }
+
+},
 
     camera: {
 

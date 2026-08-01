@@ -21,14 +21,11 @@ class DustManager {
 
         this.destroy();
 
-        const count = 16;
-
-        for (let i = 0; i < count; i++) {
-
-            this.create();
-
-        }
-
+        this.count = 16;
+        
+        for (let i = 0; i < this.count; i++) {
+    this.create();
+}
     }
 
     create() {

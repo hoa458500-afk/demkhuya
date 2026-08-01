@@ -13,35 +13,58 @@ class SceneManager {
         this.intro = document.getElementById("intro-scene");
         this.sky = document.getElementById("sky-scene");
 
+        this.running = false;
+        this.timers = [];
+
+    }
+
+    start() {
+
+        if (this.running) return;
+
+        this.running = true;
+
+        this.showSky();
+
     }
 
     showSky() {
 
-    if (!this.sky || !this.intro) return;
+        if (!this.sky || !this.intro) return;
 
-    this.fadeGift();
+        this.fadeGift();
 
-    setTimeout(() => {
+        this.timers.push(
 
-        this.sky.classList.add("active");
+            setTimeout(() => {
 
-    }, 1200);
+                if (!this.running) return;
 
-}
+                this.sky.classList.add("active");
 
-start() {
+            }, 1200)
 
-    this.showSky();
+        );
 
-}
+    }
 
-fadeGift() {
+    fadeGift() {
 
         const gift = document.getElementById("gift-container");
 
         if (!gift) return;
 
         gift.classList.add("fade-out");
+
+    }
+
+    destroy() {
+
+        this.running = false;
+
+        this.timers.forEach(clearTimeout);
+
+        this.timers.length = 0;
 
     }
 

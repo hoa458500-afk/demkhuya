@@ -24,16 +24,18 @@ class Bird {
 
         this.frames = [
     "assets/birds/bird-01.webp",
-    "assets/birds/bird-02.webp"
+    "assets/birds/bird-02.webp",
+    "assets/birds/bird-01.webp"
+];
+
+this.frameIntervals = [
+    120,
+    120,
+    600
 ];
 
 this.frameIndex = 0;
-
 this.frameTimer = 0;
-
-const intervals = [120, 120, 600];
-
-this.frameInterval = intervals[this.intervalIndex];
 
 this.time = Math.random() * Math.PI * 2;
 this.waveHeight = 5;
@@ -76,13 +78,15 @@ this.waveSpeed = 0.05;
 
     update() {
 
+        if (!this.element) return;
+
         this.time += this.waveSpeed;
 
 this.x += this.speed;
 
         this.frameTimer += 16;
 
-if (this.frameTimer >= this.frameInterval) {
+if (this.frameTimer >= this.frameIntervals[this.frameIndex]) {
 
     this.frameTimer = 0;
 

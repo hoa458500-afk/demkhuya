@@ -8,8 +8,6 @@ class LunaMoth {
 
     this.moth = null;
 
-    this.debug = true;
-
     // Timers
     this.spawnTimer = null;
     this.flapTimer = null;
@@ -104,8 +102,6 @@ this.y =
     const tilt =
 Math.cos(this.time) *
 this.maxAngle;
-
-this.angle = tilt;
 
 this.angle = tilt;
 

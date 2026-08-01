@@ -10,92 +10,111 @@ class Sky {
 
     constructor(container) {
 
-        this.container = container;
+    this.container = container;
 
-        this.moon = null;
+    this.running = false;
 
-        this.stars = null;
+    this.timers = [];
 
-        this.shootingStars = null;
+    this.moon = null;
+    this.stars = null;
+    this.shootingStars = null;
+    this.clouds = null;
+    this.milkyWay = null;
+    this.dust = null;
+    this.treeWind = null;
+    this.lunaMoth = null;
+    this.firefly = null;
+    this.bird = null;
+    this.treeLayer = null;
 
-        this.clouds = null;
-
-        this.milkyWay = null;
-
-        this.dust = null;
-
-        this.treeWind = null;
-
-        this.lunaMoth = null;
-
-        this.firefly = null;
-
-        this.bird = null;
-
-    }
+}
 
     init() {
 
+    if (this.running) return;
+
     if (!this.container) return;
 
-    setTimeout(() => {
+    this.running = true;
 
-    this.createMoon();
+    this.timers.push(
+        setTimeout(() => {
 
-}, 300);
+            if (!this.running) return;
 
-setTimeout(() => {
+            this.createMoon();
 
-    this.createStars();
+        }, 300)
+    );
 
-}, 800);
+    this.timers.push(
+        setTimeout(() => {
 
-setTimeout(() => {
+            if (!this.running) return;
 
-    this.createMilkyWay();
+            this.createStars();
 
-}, 1800);
+        }, 800)
+    );
 
-setTimeout(() => {
+    this.timers.push(
+        setTimeout(() => {
 
-    this.createClouds();
+            if (!this.running) return;
 
-}, 3000);
+            this.createDust();
 
-setTimeout(() => {
+        }, 1200)
+    );
 
-    this.createDust();
+    this.timers.push(
+        setTimeout(() => {
 
-}, 1200);
+            if (!this.running) return;
 
-setTimeout(() => {
+            this.createTree();
 
-    this.createTree();
+            const tree = document.getElementById("tree");
 
-    const tree = document.getElementById("tree");
+            this.treeWind = new TreeWindManager(tree);
 
-this.treeWind = new TreeWindManager(tree);
+            this.treeWind.init();
 
-this.treeWind.init();
+        }, 1500)
+    );
 
-}, 1500);
+    this.timers.push(
+        setTimeout(() => {
 
-this.shootingStars =
-    new ShootingStarManager(this.container);
+            if (!this.running) return;
 
-this.shootingStars.init();
+            this.createMilkyWay();
 
-this.lunaMoth = new LunaMothManager(this.container);
+        }, 1800)
+    );
 
-this.lunaMoth.init();
+    this.timers.push(
+        setTimeout(() => {
 
-this.firefly = new FireflyManager(this.container);
+            if (!this.running) return;
 
-this.firefly.init();
+            this.createClouds();
 
-this.bird = new BirdManager(this.container);
+        }, 3000)
+    );
 
-this.bird.init();
+    this.shootingStars = new ShootingStarManager(this.container);
+    this.shootingStars.init();
+
+    this.lunaMoth = new LunaMothManager(this.container);
+    this.lunaMoth.init();
+
+    this.firefly = new FireflyManager(this.container);
+    this.firefly.init();
+
+    this.bird = new BirdManager(this.container);
+    this.bird.init();
 
 }
 
@@ -135,31 +154,42 @@ createClouds() {
 
 destroy() {
 
+    this.running = false;
+
+    this.timers.forEach(timer => clearTimeout(timer));
+
+    this.timers.length = 0;
+
     this.moon?.destroy();
-
     this.stars?.destroy();
-
     this.milkyWay?.destroy();
-
     this.clouds?.destroy();
-
     this.shootingStars?.destroy();
-
     this.firefly?.destroy();
-
     this.lunaMoth?.destroy();
-
     this.treeWind?.destroy();
-
     this.bird?.destroy();
+
+    this.moon = null;
+    this.stars = null;
+    this.milkyWay = null;
+    this.clouds = null;
+    this.shootingStars = null;
+    this.firefly = null;
+    this.lunaMoth = null;
+    this.treeWind = null;
+    this.bird = null;
+    this.lastFirefly = null;
 
     if (this.dust) {
 
         this.dust.destroy();
-
         this.dust = null;
 
     }
+
+    this.treeLayer?.remove();
+    this.treeLayer = null;
 
 }
 
@@ -175,6 +205,8 @@ createTree() {
 
     const layer = document.createElement("div");
 
+    this.treeLayer = layer;
+
     layer.id = "tree-layer";
 
     const tree = document.createElement("img");
@@ -188,6 +220,23 @@ createTree() {
     layer.appendChild(tree);
 
     this.container.appendChild(layer);
+
+}
+
+createLastFirefly() {
+
+    if (this.lastFirefly) return;
+
+
+    this.lastFirefly =
+        new LastFirefly(
+            this.container,
+            window.auroraMessage
+        );
+
+
+    this.lastFirefly.create();
+
 
 }
 
