@@ -362,9 +362,7 @@
 
     will-change:transform;
 
-    contain:layout paint;
-
-    transform:translateZ(0);
+    z-index:30;
 
     animation-name:cloudMove;
 
