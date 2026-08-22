@@ -1,202 +1,538 @@
+/**
+ * ==========================================
+ * Aurora Engine
+ * Luna Moth Entity
+ * ------------------------------------------
+ * Natural poetic night moth.
+ * Build 012
+ * ==========================================
+ */
+
 class LunaMoth {
 
-    constructor(container, onDestroy = null) {
+    constructor(container, options = {}) {
 
-    this.container = container;
+        this.container = container;
 
-    this.onDestroy = onDestroy;
+        /*
+         * Tương thích nếu code cũ từng truyền
+         * callback trực tiếp vào constructor.
+         */
+        if (typeof options === "function") {
 
-    this.moth = null;
+            options = {
+                onDestroy: options
+            };
 
-    // Timers
-    this.spawnTimer = null;
-    this.flapTimer = null;
-    this.animationId = null;
+        }
 
-    // Position
-    this.x = -60;
-    this.y = 0;
-    this.baseY = 0;
 
-    // Motion
-this.size = 34;
-this.speed = 0.9;
-this.waveHeight = 12;
-this.waveSpeed = 0.03;
-this.time = 0;
+        this.element = null;
 
-// Rotation
-this.angle = 0;
-this.maxAngle = 8;
+        this.animationId = null;
 
-}
+        this.destroyed = false;
 
-create() {
+        this.lastTime = null;
 
-    this.moth = document.createElement("img");
 
-    this.moth.className = "luna-moth";
+        // ======================================
+        // Position
+        // ======================================
 
-    this.moth.src = "assets/moth/luna-moth-open.webp";
+        this.x =
+            options.x ?? -90;
 
-    this.moth.alt = "Luna Moth";
+        this.baseY =
+            options.y ?? 220;
 
-    this.size = 28 + Math.random() * 10;
+        this.direction =
+            options.direction ?? 1;
 
-    this.moth.style.width = `${this.size}px`;
 
-    this.container.appendChild(this.moth);
+        // ======================================
+        // Flight
+        // ======================================
 
-    // Spawn ngoài mép trái
-    this.x = -60;
+        this.speed =
+            options.speed ?? 0.36;
 
-    this.speed =
-    1.2 - (this.size - 28) * 0.03;
+        this.scale =
+            options.scale ?? 1;
 
-    this.waveHeight =
-    10 + Math.random() * 8;
+        this.opacity =
+            options.opacity ?? 0.82;
 
-    this.maxAngle =
-    6 + Math.random() * 6;
 
-    // Độ cao gốc
-    this.baseY =
-    this.container.clientHeight *
-    (0.25 + Math.random() * 0.25);
+        this.waveAmplitude =
+            options.waveAmplitude ?? 24;
 
-    this.y = this.baseY;
+        this.waveSpeed =
+            options.waveSpeed ?? 0.010;
 
-    this.angle = 0;
 
-    this.time = 0;
+        this.driftAmplitude =
+            options.driftAmplitude ?? 10;
 
-    this.render();
+        this.driftSpeed =
+            options.driftSpeed ?? 0.004;
 
-    this.show();
 
-}
+        this.phase =
+            Math.random() *
+            Math.PI *
+            2;
 
-update() {
 
-    if (!this.moth) return;
-
-    // Thời gian
-    this.time += this.waveSpeed;
-
-    // Bay sang phải
-    this.x += this.speed;
-
-    // Bay lượn
-    const wave1 =
-    Math.sin(this.time) * this.waveHeight;
-
-const wave2 =
-    Math.sin(this.time * 0.45) * 5;
-
-this.y =
-    this.baseY +
-    wave1 +
-    wave2;
-
-    // Nghiêng theo quỹ đạo
-    const tilt =
-Math.cos(this.time) *
-this.maxAngle;
-
-this.angle = tilt;
-
-    // Vẽ
-    this.render();
-
-    // Ra khỏi màn hình
-    if (this.x >
-        this.container.clientWidth + 80) {
-
-        this.destroy();
-
-        return;
+        this.onDestroy =
+            options.onDestroy ?? null;
 
     }
 
-    this.animationId =
-        requestAnimationFrame(() => this.update());
 
-}
+    // ==========================================
+    // Create
+    // ==========================================
 
-render() {
+    create() {
 
-    if (!this.moth) return;
+        if (!this.container) return;
 
-    this.moth.style.transform =
-        `translate3d(${this.x}px, ${this.y}px, 0)
-         rotate(${this.angle}deg)`;
+        if (this.element) return;
 
-}
 
-destroy() {
+        const moth =
+            document.createElement("div");
 
-    clearTimeout(this.spawnTimer);
-    clearInterval(this.flapTimer);
-    cancelAnimationFrame(this.animationId);
 
-    this.spawnTimer = null;
-    this.flapTimer = null;
-    this.animationId = null;
+        moth.className =
+            "aurora-luna-moth-v2";
 
-    if (this.moth) {
 
-        this.moth.remove();
+        moth.setAttribute(
+            "aria-hidden",
+            "true"
+        );
 
-        this.moth = null;
+
+        // ======================================
+        // Wings
+        // ======================================
+
+        const wingLeft =
+            document.createElement("span");
+
+        wingLeft.className =
+            "luna-v2-wing luna-v2-wing-left";
+
+
+        const wingRight =
+            document.createElement("span");
+
+        wingRight.className =
+            "luna-v2-wing luna-v2-wing-right";
+
+
+        // ======================================
+        // Body
+        // ======================================
+
+        const body =
+            document.createElement("span");
+
+        body.className =
+            "luna-v2-body";
+
+
+        // ======================================
+        // Head
+        // ======================================
+
+        const head =
+            document.createElement("span");
+
+        head.className =
+            "luna-v2-head";
+
+
+        // ======================================
+        // Antennae
+        // ======================================
+
+        const antennaLeft =
+            document.createElement("span");
+
+        antennaLeft.className =
+            "luna-v2-antenna luna-v2-antenna-left";
+
+
+        const antennaRight =
+            document.createElement("span");
+
+        antennaRight.className =
+            "luna-v2-antenna luna-v2-antenna-right";
+
+
+        // ======================================
+        // Long Wing Tails
+        // ======================================
+
+        const tailLeft =
+            document.createElement("span");
+
+        tailLeft.className =
+            "luna-v2-tail luna-v2-tail-left";
+
+
+        const tailRight =
+            document.createElement("span");
+
+        tailRight.className =
+            "luna-v2-tail luna-v2-tail-right";
+
+
+        moth.appendChild(
+            wingLeft
+        );
+
+        moth.appendChild(
+            wingRight
+        );
+
+        moth.appendChild(
+            tailLeft
+        );
+
+        moth.appendChild(
+            tailRight
+        );
+
+        moth.appendChild(
+            body
+        );
+
+        moth.appendChild(
+            head
+        );
+
+        moth.appendChild(
+            antennaLeft
+        );
+
+        moth.appendChild(
+            antennaRight
+        );
+
+
+        // ======================================
+        // Individual Timing
+        // ======================================
+
+        moth.style.setProperty(
+            "--luna-flap-duration",
+            `${
+                0.78 +
+                Math.random() *
+                0.24
+            }s`
+        );
+
+
+        moth.style.setProperty(
+            "--luna-flap-delay",
+            `${
+                -Math.random() *
+                1.2
+            }s`
+        );
+
+
+        moth.style.opacity =
+            this.opacity;
+
+
+        this.container.appendChild(
+            moth
+        );
+
+
+        this.element =
+            moth;
+
+
+        this.render(
+            this.baseY,
+            0
+        );
 
     }
 
-    this.time = 0;
-    this.angle = 0;
 
-    if (this.onDestroy) {
+    // ==========================================
+    // Start
+    // ==========================================
 
-    this.onDestroy(this);
+    start() {
 
-}
+        if (!this.element) return;
 
-}
 
-show() {
+        this.lastTime = null;
 
-    if (!this.moth) return;
 
-    this.moth.style.opacity = "1";
+        this.animationId =
+            requestAnimationFrame(
+                timestamp =>
+                    this.update(
+                        timestamp
+                    )
+            );
 
-    this.startFlapping();
+    }
 
-    this.startFlying();
 
-}
+    // ==========================================
+    // Update
+    // ==========================================
 
-startFlapping() {
+    update(timestamp) {
 
-    this.flapTimer = setInterval(() => {
+        if (
+            !this.element ||
+            this.destroyed
+        ) {
 
-        if (!this.moth) return;
+            return;
 
-        const open = this.moth.src.includes("open");
+        }
 
-        this.moth.src = open
-            ? "assets/moth/luna-moth-close.webp"
-            : "assets/moth/luna-moth-open.webp";
 
-    }, 180 + Math.random() * 120);
+        if (
+            this.lastTime === null
+        ) {
 
-}
+            this.lastTime =
+                timestamp;
 
-startFlying() {
+        }
 
-    cancelAnimationFrame(this.animationId);
 
-    this.animationId =
-        requestAnimationFrame(() => this.update());
+        const delta =
+            Math.min(
+                2,
+                (
+                    timestamp -
+                    this.lastTime
+                ) /
+                16.6667
+            );
 
-}
+
+        this.lastTime =
+            timestamp;
+
+
+        // ======================================
+        // Flight Clock
+        // ======================================
+
+        this.phase +=
+            this.waveSpeed *
+            delta;
+
+
+        // ======================================
+        // Speed Variation
+        // ======================================
+        //
+        // Có lúc bay chậm / thả cánh,
+        // rồi tăng tốc trở lại.
+        // ======================================
+
+        const glide =
+            0.80 +
+            Math.sin(
+                this.phase * 0.55
+            ) *
+            0.20;
+
+
+        this.x +=
+            this.speed *
+            glide *
+            this.direction *
+            delta;
+
+
+        // ======================================
+        // Vertical Wave
+        // ======================================
+
+        const largeWave =
+            Math.sin(
+                this.phase
+            ) *
+            this.waveAmplitude;
+
+
+        const smallWave =
+            Math.sin(
+                this.phase *
+                1.75 +
+                1.1
+            ) *
+            (
+                this.waveAmplitude *
+                0.25
+            );
+
+
+        const slowDrift =
+            Math.sin(
+                timestamp *
+                this.driftSpeed *
+                0.01 +
+                this.phase
+            ) *
+            this.driftAmplitude;
+
+
+        const y =
+            this.baseY +
+            largeWave +
+            smallWave +
+            slowDrift;
+
+
+        // ======================================
+        // Tilt
+        // ======================================
+
+        const tilt =
+            Math.cos(
+                this.phase
+            ) *
+            5.5;
+
+
+        this.render(
+            y,
+            tilt
+        );
+
+
+        // ======================================
+        // Exit
+        // ======================================
+
+        const width =
+            this.container
+                .clientWidth;
+
+
+        if (
+            this.direction > 0 &&
+            this.x >
+                width + 120
+        ) {
+
+            this.destroy();
+
+            return;
+
+        }
+
+
+        if (
+            this.direction < 0 &&
+            this.x < -120
+        ) {
+
+            this.destroy();
+
+            return;
+
+        }
+
+
+        this.animationId =
+            requestAnimationFrame(
+                nextTimestamp =>
+                    this.update(
+                        nextTimestamp
+                    )
+            );
+
+    }
+
+
+    // ==========================================
+    // Render
+    // ==========================================
+
+    render(
+        y,
+        tilt
+    ) {
+
+        if (!this.element) return;
+
+
+        this.element.style.transform =
+            `
+            translate3d(
+                ${this.x}px,
+                ${y}px,
+                0
+            )
+
+            scaleX(
+                ${this.direction}
+            )
+
+            rotate(
+                ${tilt}deg
+            )
+
+            scale(
+                ${this.scale}
+            )
+            `;
+
+    }
+
+
+    // ==========================================
+    // Destroy
+    // ==========================================
+
+    destroy() {
+
+        if (this.destroyed) return;
+
+
+        this.destroyed = true;
+
+
+        cancelAnimationFrame(
+            this.animationId
+        );
+
+
+        this.animationId = null;
+
+        this.lastTime = null;
+
+
+        this.element?.remove();
+
+        this.element = null;
+
+
+        this.onDestroy?.(
+            this
+        );
+
+    }
 
 }

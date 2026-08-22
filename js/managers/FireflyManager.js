@@ -1,10 +1,16 @@
 /**
  * ==========================================
- * Aurora Engine
+ * Aurora 5.0
  * Firefly Manager
+ * Build 011
  * ------------------------------------------
- * Manages all fireflies.
- * Build 003.2 Stable
+ * Natural Fireflies Only
+ *
+ * - Fireflies fly naturally
+ * - Day / night fade remains
+ * - Serenity gathering disabled
+ * - No circle formation
+ * - No gathering animation
  * ==========================================
  */
 
@@ -12,157 +18,637 @@ class FireflyManager {
 
     constructor(container) {
 
-        this.container = container;
+        this.container =
+            container;
 
-        this.running = false;
 
-        this.fireflies = [];
+        this.running =
+            false;
 
-        this.animationId = null;
 
-        this.serenityRunning = false;
+        this.fireflies =
+            [];
 
-        this.serenityCallback = null;
+
+        this.fireflyElements =
+            [];
+
+
+        this.animationId =
+            null;
+
+
+        /*
+         * Giữ hai biến này để tương thích
+         * với code cũ.
+         */
+
+        this.serenityRunning =
+            false;
+
+
+        this.serenityCallback =
+            null;
 
     }
+
+
+    // ==========================================
+    // Init
+    // ==========================================
 
     init() {
 
         if (this.running) return;
 
-        this.running = true;
+        if (!this.container) return;
 
-        for (let i = 0; i < 20; i++) {
+
+        this.running =
+            true;
+
+
+        // ======================================
+        // Natural Fireflies
+        // ======================================
+
+        for (
+            let i = 0;
+            i < 20;
+            i++
+        ) {
 
             this.spawn();
 
         }
 
+
+        // ======================================
+        // Prepare Time Fade
+        // ======================================
+
+        this.prepareTimeFade();
+
     }
+
+
+    // ==========================================
+    // Start
+    // ==========================================
+
+    /*
+     * Compatibility nếu nơi khác
+     * gọi fireflies.start()
+     */
+
+    start() {
+
+        if (!this.running) {
+
+            this.init();
+
+        }
+
+    }
+
+
+    // ==========================================
+    // Spawn
+    // ==========================================
 
     spawn() {
 
-        const firefly = new Firefly(this.container);
+        if (!this.running) return;
+
+        if (!this.container) return;
+
+
+        const firefly =
+            new Firefly(
+                this.container
+            );
+
 
         firefly.create();
 
         firefly.start();
 
-        this.fireflies.push(firefly);
+
+        this.fireflies.push(
+            firefly
+        );
 
     }
 
-    startSerenity(onComplete = null) {
 
-        if (this.serenityRunning) return;
+    // ==========================================
+    // Prepare Time Fade
+    // ==========================================
 
-        this.serenityRunning = true;
+    prepareTimeFade() {
 
-        this.serenityCallback = onComplete;
+        if (!this.container) return;
 
-        console.log("✨ Fireflies gathering...");
 
-        const centerX = this.container.clientWidth * 0.5;
-        const centerY = this.container.clientHeight * 0.50;
+        this.fireflyElements =
+            Array.from(
+                this.container
+                    .querySelectorAll(
+                        ".firefly"
+                    )
+            );
 
-        const radius = 30;
 
-        const total = this.fireflies.length;
+        this.fireflyElements.forEach(
+            element => {
 
-        this.fireflies.forEach((firefly, index) => {
+                // ==================================
+                // Dawn Offset
+                // ==================================
 
-            const angle = (Math.PI * 2 / total) * index;
+                element.dataset.dawnOffset =
+                    (
+                        Math.random() *
+                        0.045
+                    ).toFixed(4);
 
-            const targetX =
-                centerX + Math.cos(angle) * radius;
 
-            const targetY =
-                centerY + Math.sin(angle) * radius;
+                // ==================================
+                // Dusk Offset
+                // ==================================
 
-            setTimeout(() => {
+                element.dataset.duskOffset =
+                    (
+                        Math.random() *
+                        0.045
+                    ).toFixed(4);
 
-                firefly.startGather(targetX, targetY);
 
-            }, index * 120);
+                // ==================================
+                // Initial Opacity
+                // ==================================
 
-        });
-
-        // Chờ con cuối cùng bắt đầu bay rồi mới kiểm tra
-        const lastDelay = (total - 1) * 120;
-
-        setTimeout(() => {
-
-            this.checkGatherComplete();
-
-        }, lastDelay + 100);
-
-    }
-
-    checkGatherComplete() {
-
-        if (!this.serenityRunning) return;
-
-        const complete =
-            this.fireflies.every(f => f.isGathered());
-
-        if (complete) {
-
-            console.log("✨ Gather complete");
-
-            if (this.serenityCallback) {
-
-                this.serenityCallback();
+                element.style.setProperty(
+                    "--aurora-firefly-time-opacity",
+                    "1"
+                );
 
             }
+        );
 
-            return;
+    }
+
+
+    // ==========================================
+    // Full Day / Night Transition
+    // ==========================================
+
+    setTimeProgress(
+        progress = 0,
+        phase = "NIGHT",
+        cycleProgress = 0
+    ) {
+
+        if (!this.running) return;
+
+
+        if (
+            !this.fireflyElements.length
+        ) {
+
+            this.prepareTimeFade();
 
         }
 
-        this.animationId =
-            requestAnimationFrame(() => {
 
-                this.checkGatherComplete();
+        this.fireflyElements.forEach(
+            element => {
 
-            });
+                // ==================================
+                // Offsets
+                // ==================================
+
+                const dawnOffset =
+                    Number(
+                        element
+                            .dataset
+                            .dawnOffset ||
+                        0
+                    );
+
+
+                const duskOffset =
+                    Number(
+                        element
+                            .dataset
+                            .duskOffset ||
+                        0
+                    );
+
+
+                let opacity =
+                    0;
+
+
+                // ==================================
+                // NIGHT
+                // ==================================
+                //
+                // Đầu chu kỳ:
+                // đom đóm hoạt động bình thường.
+                // ==================================
+
+                if (
+                    cycleProgress <
+                    0.34
+                ) {
+
+                    opacity =
+                        1;
+
+                }
+
+
+                // ==================================
+                // DAWN FADE OUT
+                // ==================================
+
+                else if (
+                    cycleProgress <
+                    0.50
+                ) {
+
+                    const fadeStart =
+                        0.34 +
+                        dawnOffset;
+
+
+                    const fadeEnd =
+                        fadeStart +
+                        0.09;
+
+
+                    if (
+                        cycleProgress <=
+                        fadeStart
+                    ) {
+
+                        opacity =
+                            1;
+
+                    }
+
+                    else if (
+                        cycleProgress >=
+                        fadeEnd
+                    ) {
+
+                        opacity =
+                            0;
+
+                    }
+
+                    else {
+
+                        let t =
+                            (
+                                cycleProgress -
+                                fadeStart
+                            ) /
+                            (
+                                fadeEnd -
+                                fadeStart
+                            );
+
+
+                        t =
+                            Math.max(
+                                0,
+                                Math.min(
+                                    1,
+                                    t
+                                )
+                            );
+
+
+                        /*
+                         * Smoothstep
+                         */
+
+                        t =
+                            t *
+                            t *
+                            (
+                                3 -
+                                2 * t
+                            );
+
+
+                        opacity =
+                            1 - t;
+
+                    }
+
+                }
+
+
+                // ==================================
+                // DAY
+                // ==================================
+                //
+                // Sunrise -> Day -> Sunset
+                // đom đóm ẩn hoàn toàn.
+                // ==================================
+
+                else if (
+                    cycleProgress <
+                    0.88
+                ) {
+
+                    opacity =
+                        0;
+
+                }
+
+
+                // ==================================
+                // DUSK WAKE UP
+                // ==================================
+                //
+                // Từng con thức dậy lệch nhau
+                // một chút để tự nhiên hơn.
+                // ==================================
+
+                else if (
+                    cycleProgress <
+                    0.97
+                ) {
+
+                    const wakeStart =
+                        0.88 +
+                        duskOffset;
+
+
+                    const wakeEnd =
+                        wakeStart +
+                        0.032;
+
+
+                    if (
+                        cycleProgress <=
+                        wakeStart
+                    ) {
+
+                        opacity =
+                            0;
+
+                    }
+
+                    else if (
+                        cycleProgress >=
+                        wakeEnd
+                    ) {
+
+                        opacity =
+                            1;
+
+                    }
+
+                    else {
+
+                        let t =
+                            (
+                                cycleProgress -
+                                wakeStart
+                            ) /
+                            (
+                                wakeEnd -
+                                wakeStart
+                            );
+
+
+                        t =
+                            Math.max(
+                                0,
+                                Math.min(
+                                    1,
+                                    t
+                                )
+                            );
+
+
+                        opacity =
+                            t *
+                            t *
+                            (
+                                3 -
+                                2 * t
+                            );
+
+                    }
+
+                }
+
+
+                // ==================================
+                // DEEP NIGHT
+                // ==================================
+
+                else {
+
+                    opacity =
+                        1;
+
+                }
+
+
+                // ==================================
+                // Clamp
+                // ==================================
+
+                opacity =
+                    Math.max(
+                        0,
+                        Math.min(
+                            1,
+                            opacity
+                        )
+                    );
+
+
+                // ==================================
+                // Apply
+                // ==================================
+
+                element.style.setProperty(
+                    "--aurora-firefly-time-opacity",
+                    opacity
+                );
+
+            }
+        );
 
     }
+
+
+    // ==========================================
+    // Phase Compatibility
+    // ==========================================
+
+    setPhase(phase) {
+
+        /*
+         * Không cần xử lý tụ đom đóm nữa.
+         *
+         * Method vẫn giữ để Sky.js
+         * có gọi cũng không bị lỗi.
+         */
+
+    }
+
+
+    // ==========================================
+    // Serenity
+    // DISABLED
+    // ==========================================
+
+    startSerenity(
+        onComplete = null
+    ) {
+
+        /*
+         * Build cũ:
+         *
+         * - lấy centerX / centerY
+         * - tạo vòng tròn radius 30
+         * - gọi firefly.startGather()
+         * - đợi tất cả tụ lại
+         * - chạy callback
+         *
+         * Build mới:
+         *
+         * KHÔNG làm gì với đom đóm.
+         *
+         * Chúng tiếp tục bay tự nhiên.
+         */
+
+
+        this.serenityRunning =
+            false;
+
+
+        this.serenityCallback =
+            null;
+
+
+        /*
+         * RẤT QUAN TRỌNG:
+         *
+         * Nếu GiftBox.js / SceneManager
+         * đang chờ callback này thì
+         * phải cho luồng tiếp tục ngay.
+         */
+
+        if (
+            typeof onComplete ===
+            "function"
+        ) {
+
+            requestAnimationFrame(
+                () => {
+
+                    onComplete();
+
+                }
+            );
+
+        }
+
+    }
+
+
+    // ==========================================
+    // Serenity Check
+    // DISABLED
+    // ==========================================
+
+    checkGatherComplete() {
+
+        /*
+         * Không còn gathering.
+         */
+
+        return;
+
+    }
+
+
+    // ==========================================
+    // Serenity Scatter
+    // DISABLED
+    // ==========================================
 
     startScatter() {
 
-        console.log("✨ Fireflies scattering...");
+        /*
+         * Không còn tụ lại nên cũng
+         * không cần tản ra.
+         *
+         * Đom đóm vẫn đang bay tự nhiên.
+         */
 
-        cancelAnimationFrame(this.animationId);
+        this.serenityRunning =
+            false;
 
-        this.animationId = null;
 
-        this.fireflies.forEach((firefly, index) => {
-
-    setTimeout(() => {
-
-        firefly.startScatter();
-
-    }, index * 50);
-
-});
-
-        this.serenityRunning = false;
-
-        this.serenityCallback = null;
+        this.serenityCallback =
+            null;
 
     }
 
+
+    // ==========================================
+    // Destroy
+    // ==========================================
+
     destroy() {
 
-        this.running = false;
+        this.running =
+            false;
 
-        cancelAnimationFrame(this.animationId);
 
-        this.animationId = null;
+        cancelAnimationFrame(
+            this.animationId
+        );
 
-        this.fireflies.forEach(f => f.destroy());
 
-        this.fireflies.length = 0;
+        this.animationId =
+            null;
+
+
+        this.fireflies.forEach(
+            firefly => {
+
+                firefly.destroy();
+
+            }
+        );
+
+
+        this.fireflies.length =
+            0;
+
+
+        this.fireflyElements.length =
+            0;
+
+
+        this.serenityRunning =
+            false;
+
+
+        this.serenityCallback =
+            null;
 
     }
 

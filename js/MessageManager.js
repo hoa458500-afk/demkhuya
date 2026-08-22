@@ -1,8 +1,10 @@
 /**
  * ==========================================
- * Aurora 4.0
+ * Aurora Engine
  * Message Manager
- * Build 002
+ * ------------------------------------------
+ * Intro message disabled.
+ * Compatibility Build
  * ==========================================
  */
 
@@ -10,67 +12,157 @@ class MessageManager {
 
     constructor(container) {
 
-    this.container = container;
-    this.message = null;
-    this.hideTimer = null;
+        this.container = container;
 
-}
-
-    show(text) {
-
-        if (this.message) {
-
-    this.message.remove();
-    this.message = null;
-
-}
-
-clearTimeout(this.hideTimer);
-
-        this.message = document.createElement("div");
-
-        this.message.id = "aurora-message";
-
-        const lines = text.split("\n");
-
-this.message.innerHTML = lines
-    .map(line =>
-    `<span class="message-line">${line}</span>`
-)
-    .join("");
-
-        this.container.appendChild(this.message);
-
-        requestAnimationFrame(() => {
-
-    if (!this.message) return;
-
-    this.message.classList.add("show");
-
-});
-
-        this.hideTimer = setTimeout(() => {
-
-        this.hide();
-
-        }, CONFIG.message.duration);
+        this.running = false;
 
     }
 
+
+    // ==========================================
+    // Init
+    // ==========================================
+
+    init() {
+
+        this.running = true;
+
+        this.removeOldMessage();
+
+    }
+
+
+    // ==========================================
+    // Start
+    // ==========================================
+
+    start() {
+
+        this.running = true;
+
+        this.removeOldMessage();
+
+    }
+
+
+    // ==========================================
+    // Show
+    // ==========================================
+
+    show(...args) {
+
+        /*
+         * Không còn hiện chữ.
+         * Không còn chờ animation.
+         */
+
+        this.removeOldMessage();
+
+
+        /*
+         * Nếu code cũ truyền callback:
+         *
+         * messageManager.show(() => ...)
+         *
+         * thì chạy callback ngay.
+         */
+
+        const callback =
+            args.find(
+                item =>
+                    typeof item === "function"
+            );
+
+
+        if (callback) {
+
+            requestAnimationFrame(
+                () => callback()
+            );
+
+        }
+
+
+        /*
+         * Nếu code cũ dùng:
+         *
+         * await messageManager.show()
+         *
+         * cũng tiếp tục ngay.
+         */
+
+        return Promise.resolve();
+
+    }
+
+
+    // ==========================================
+    // Hide
+    // ==========================================
+
     hide() {
 
-        if (!this.message) return;
+        this.removeOldMessage();
 
-        this.message.classList.remove("show");
+        return Promise.resolve();
 
-        this.message.classList.add("hide");
+    }
 
-        this.message.addEventListener("animationend", () => {
 
-            this.message?.remove();
-            this.message = null;
+    // ==========================================
+    // Remove Old DOM
+    // ==========================================
 
-        }, { once: true });
+    removeOldMessage() {
+
+        const selectors = [
+
+            ".message",
+
+            ".message-layer",
+
+            ".message-container",
+
+            ".aurora-message",
+
+            ".intro-message",
+
+            "#message",
+
+            "#message-layer",
+
+            "#aurora-message"
+
+        ];
+
+
+        selectors.forEach(
+            selector => {
+
+                document
+                    .querySelectorAll(
+                        selector
+                    )
+                    .forEach(
+                        element =>
+                            element.remove()
+                    );
+
+            }
+        );
+
+    }
+
+
+    // ==========================================
+    // Destroy
+    // ==========================================
+
+    destroy() {
+
+        this.running = false;
+
+        this.removeOldMessage();
 
     }
 

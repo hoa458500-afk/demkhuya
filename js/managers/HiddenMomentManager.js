@@ -3,115 +3,90 @@
  * Aurora Engine
  * Hidden Moment Manager
  * ------------------------------------------
- * Serenity Hidden Moment
+ * Disabled
+ *
+ * Giữ class để tương thích với
+ * Engine / Sky hiện tại.
  * ==========================================
  */
 
 class HiddenMomentManager {
 
-    constructor(sky, message) {
+    constructor(container) {
 
-        this.sky = sky;
-        this.message = message;
+        this.container = container;
 
-        // 60 giây không thao tác
-        this.idleDelay = 60000;
-
-        this.idleTimer = null;
-
-        // Chỉ chạy 1 lần
-        this.serenityTriggered = false;
-
-        // Đang chạy hiệu ứng
-        this.serenityRunning = false;
+        this.running = false;
 
     }
 
-    //=========================================
-    // START
-    //=========================================
+
+    // ==========================================
+    // Init
+    // ==========================================
+
+    init() {
+
+        this.running = true;
+
+    }
+
+
+    // ==========================================
+    // Start
+    // ==========================================
 
     start() {
 
-        this.resetIdleTimer();
+        this.running = true;
 
     }
 
-    //=========================================
-    // USER ACTIVITY
-    //=========================================
 
-    onUserActivity() {
+    // ==========================================
+    // Phase
+    // ==========================================
 
-        if (this.serenityTriggered) return;
+    setPhase(phase) {
 
-        this.resetIdleTimer();
-
-    }
-
-    //=========================================
-    // RESET TIMER
-    //=========================================
-
-    resetIdleTimer() {
-
-        if (this.serenityTriggered) return;
-
-        clearTimeout(this.idleTimer);
-
-        this.idleTimer = setTimeout(() => {
-
-            this.startSerenity();
-
-        }, this.idleDelay);
+        // Disabled
 
     }
 
-    //=========================================
-    // START SERENITY
-    //=========================================
 
-    startSerenity() {
+    // ==========================================
+    // Time Progress
+    // ==========================================
 
-        if (this.serenityTriggered) return;
+    setTimeProgress(
+        progress = 0,
+        phase = null,
+        cycleProgress = 0
+    ) {
 
-        if (this.serenityRunning) return;
-
-        this.serenityTriggered = true;
-        this.serenityRunning = true;
-
-        console.log("🌙 Hidden Moment : Serenity");
-
-        this.sky.firefly.startSerenity(() => {
-
-            // Hiện lời nhắn
-            this.message.show(
-                CONFIG.message.serenity.text
-            );
-
-            // Chờ hết thời gian hiển thị
-            setTimeout(() => {
-
-                // Đom đóm tản ra
-                this.sky.firefly.startScatter();
-
-                this.serenityRunning = false;
-
-                console.log("✨ Serenity Finished");
-
-            }, CONFIG.message.duration);
-
-        });
+        // Disabled
 
     }
 
-    //=========================================
-    // DESTROY
-    //=========================================
+
+    // ==========================================
+    // Reset
+    // ==========================================
+
+    reset() {
+
+        // Disabled
+
+    }
+
+
+    // ==========================================
+    // Destroy
+    // ==========================================
 
     destroy() {
 
-        clearTimeout(this.idleTimer);
+        this.running = false;
 
     }
 

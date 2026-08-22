@@ -3,87 +3,487 @@
  * Aurora Engine
  * Leaf Entity
  * ------------------------------------------
- * Represents a single falling leaf.
- * Build 001
+ * Dandelion Seed
+ *
+ * Giữ tên class Leaf để tương thích
+ * với hệ thống Aurora hiện tại.
+ *
+ * Build 004
  * ==========================================
  */
 
 class Leaf {
 
-    constructor(container, options = {}) {
+    constructor(
+        container,
+        options = {}
+    ) {
 
-        this.container = container;
+        this.container =
+            container;
 
-        this.element = null;
 
-        this.animationId = null;
+        this.element =
+            null;
 
-        this.onDestroy = options.onDestroy ?? null;
 
+        this.animationId =
+            null;
+
+
+        this.destroyed =
+            false;
+
+
+        this.lastTime =
+            null;
+
+
+        // ======================================
         // Position
-        this.x = options.x ?? 0;
-        this.y = options.y ?? 0;
+        // ======================================
 
-        // Velocity
-        this.vx = options.vx ?? 0.5;
-        this.vy = options.vy ?? 0.5;
+        this.x =
+            options.x ??
+            0;
 
-        // Motion
-        this.time = 0;
+
+        this.baseY =
+            options.y ??
+            200;
+
+
+        this.y =
+            this.baseY;
+
+
+        // ======================================
+        // Direction
+        // ======================================
+
+        /*
+         * -1 = phải → trái
+         *  1 = trái → phải
+         */
+
+        this.direction =
+            options.direction ??
+            -1;
+
+
+        // ======================================
+        // Speed
+        // ======================================
+
+        this.speed =
+            options.speed ??
+            0.35;
+
+
+        this.verticalSpeed =
+            options.verticalSpeed ??
+            0.04;
+
+
+        // ======================================
+        // Floating
+        // ======================================
 
         this.waveAmplitude =
-            options.waveAmplitude ?? 8;
+            options.waveAmplitude ??
+            22;
+
 
         this.waveSpeed =
-            options.waveSpeed ?? 0.025;
+            options.waveSpeed ??
+            0.012;
+
+
+        this.driftAmplitude =
+            options.driftAmplitude ??
+            9;
+
+
+        this.driftSpeed =
+            options.driftSpeed ??
+            0.006;
+
+
+        // ======================================
+        // Visual
+        // ======================================
+
+        this.scale =
+            options.scale ??
+            1;
+
+
+        this.opacity =
+            options.opacity ??
+            0.88;
+
 
         this.rotation =
-            options.rotation ?? 0;
+            Math.random() *
+            360;
+
 
         this.rotationSpeed =
-            options.rotationSpeed ?? 0.2;
+            options.rotationSpeed ??
+            (
+                (
+                    Math.random() < 0.5
+                        ? -1
+                        : 1
+                )
+                *
+                (
+                    0.08 +
+                    Math.random() *
+                    0.16
+                )
+            );
+
+
+        // ======================================
+        // Clock
+        // ======================================
+
+        this.time =
+            Math.random() *
+            Math.PI *
+            2;
+
+
+        // ======================================
+        // Callback
+        // ======================================
+
+        this.onDestroy =
+            options.onDestroy ??
+            null;
 
     }
+
+
+    // ==========================================
+    // Create
+    // ==========================================
 
     create() {
 
-        this.element = document.createElement("img");
+        if (!this.container) return;
 
-        this.element.className = "leaf";
+        if (this.element) return;
 
-        this.element.src = "assets/leaf/leaf-1.webp";
 
-        this.element.alt = "Leaf";
+        const seed =
+            document.createElement(
+                "div"
+            );
 
-        this.container.appendChild(this.element);
+
+        seed.className =
+            "aurora-dandelion";
+
+
+        seed.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+
+        // ======================================
+        // Seed Body
+        // ======================================
+
+        const body =
+            document.createElement(
+                "span"
+            );
+
+
+        body.className =
+            "dandelion-seed-body";
+
+
+        // ======================================
+        // Stem
+        // ======================================
+
+        const stem =
+            document.createElement(
+                "span"
+            );
+
+
+        stem.className =
+            "dandelion-seed-stem";
+
+
+        // ======================================
+        // Crown
+        // ======================================
+
+        const crown =
+            document.createElement(
+                "span"
+            );
+
+
+        crown.className =
+            "dandelion-seed-crown";
+
+
+        // ======================================
+        // Fine Hairs
+        // ======================================
+
+        const hairCount =
+            9;
+
+
+        for (
+            let i = 0;
+            i < hairCount;
+            i++
+        ) {
+
+            const hair =
+                document.createElement(
+                    "span"
+                );
+
+
+            hair.className =
+                "dandelion-hair";
+
+
+            const angle =
+                -75 +
+                (
+                    i /
+                    (
+                        hairCount -
+                        1
+                    )
+                ) *
+                150;
+
+
+            hair.style.setProperty(
+                "--hair-angle",
+                `${angle}deg`
+            );
+
+
+            crown.appendChild(
+                hair
+            );
+
+        }
+
+
+        seed.appendChild(
+            crown
+        );
+
+
+        seed.appendChild(
+            stem
+        );
+
+
+        seed.appendChild(
+            body
+        );
+
+
+        seed.style.opacity =
+            this.opacity;
+
+
+        this.container.appendChild(
+            seed
+        );
+
+
+        this.element =
+            seed;
+
 
         this.render();
 
     }
+
+
+    // ==========================================
+    // Start
+    // ==========================================
 
     start() {
 
-        cancelAnimationFrame(this.animationId);
+        if (!this.element) return;
 
-        this.update();
+
+        this.lastTime =
+            null;
+
+
+        this.animationId =
+            requestAnimationFrame(
+                timestamp =>
+                    this.update(
+                        timestamp
+                    )
+            );
 
     }
 
-    update() {
 
-        this.time += this.waveSpeed;
+    // ==========================================
+    // Update
+    // ==========================================
 
-        this.x += this.vx;
+    update(timestamp) {
 
-        this.y += this.vy;
+        if (
+            !this.element ||
+            this.destroyed
+        ) {
 
-        this.rotation += this.rotationSpeed;
+            return;
+
+        }
+
+
+        if (
+            this.lastTime === null
+        ) {
+
+            this.lastTime =
+                timestamp;
+
+        }
+
+
+        const delta =
+            Math.min(
+                2,
+                (
+                    timestamp -
+                    this.lastTime
+                ) /
+                16.6667
+            );
+
+
+        this.lastTime =
+            timestamp;
+
+
+        // ======================================
+        // Clock
+        // ======================================
+
+        this.time +=
+            this.waveSpeed *
+            delta;
+
+
+        // ======================================
+        // Horizontal Drift
+        // ======================================
+
+        const speedVariation =
+            0.72 +
+            Math.sin(
+                this.time *
+                0.56
+            ) *
+            0.18;
+
+
+        this.x +=
+            this.speed *
+            this.direction *
+            speedVariation *
+            delta;
+
+
+        // ======================================
+        // Vertical Floating
+        // ======================================
+
+        this.baseY +=
+            this.verticalSpeed *
+            delta;
+
+
+        const wave =
+            Math.sin(
+                this.time
+            ) *
+            this.waveAmplitude;
+
+
+        const smallWave =
+            Math.sin(
+                this.time *
+                2.1 +
+                0.8
+            ) *
+            (
+                this.waveAmplitude *
+                0.18
+            );
+
+
+        const slowDrift =
+            Math.sin(
+                timestamp *
+                this.driftSpeed *
+                0.01
+            ) *
+            this.driftAmplitude;
+
+
+        this.y =
+            this.baseY +
+            wave +
+            smallWave +
+            slowDrift;
+
+
+        // ======================================
+        // Rotation
+        // ======================================
+
+        this.rotation +=
+            this.rotationSpeed *
+            delta;
+
 
         this.render();
 
+
+        // ======================================
+        // Screen Exit
+        // ======================================
+
+        const width =
+            this.container
+                .clientWidth;
+
+
+        const height =
+            this.container
+                .clientHeight;
+
+
         if (
-            this.x > this.container.clientWidth + 80 ||
-            this.y > this.container.clientHeight + 80
+            this.direction < 0 &&
+            this.x < -100
         ) {
 
             this.destroy();
@@ -92,40 +492,103 @@ class Leaf {
 
         }
 
+
+        if (
+            this.direction > 0 &&
+            this.x > width + 100
+        ) {
+
+            this.destroy();
+
+            return;
+
+        }
+
+
+        if (
+            this.y >
+            height + 120
+        ) {
+
+            this.destroy();
+
+            return;
+
+        }
+
+
         this.animationId =
-            requestAnimationFrame(() => this.update());
+            requestAnimationFrame(
+                nextTimestamp =>
+                    this.update(
+                        nextTimestamp
+                    )
+            );
 
     }
+
+
+    // ==========================================
+    // Render
+    // ==========================================
 
     render() {
 
         if (!this.element) return;
 
-        const drift =
-            Math.sin(this.time) *
-            this.waveAmplitude;
 
         this.element.style.transform =
-            `translate3d(${this.x + drift}px, ${this.y}px, 0)
-             rotate(${this.rotation}deg)`;
+            `
+            translate3d(
+                ${this.x}px,
+                ${this.y}px,
+                0
+            )
+
+            rotate(
+                ${this.rotation}deg
+            )
+
+            scale(
+                ${this.scale}
+            )
+            `;
 
     }
 
+
+    // ==========================================
+    // Destroy
+    // ==========================================
+
     destroy() {
 
-        cancelAnimationFrame(this.animationId);
+        if (this.destroyed) return;
 
-        this.animationId = null;
 
-        if (this.element) {
+        this.destroyed =
+            true;
 
-            this.element.remove();
 
-            this.element = null;
+        cancelAnimationFrame(
+            this.animationId
+        );
 
-        }
 
-        this.onDestroy?.();
+        this.animationId =
+            null;
+
+
+        this.element?.remove();
+
+
+        this.element =
+            null;
+
+
+        this.onDestroy?.(
+            this
+        );
 
     }
 

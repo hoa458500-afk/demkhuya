@@ -44,6 +44,31 @@ class StarsManager {
 
         star.className = "aurora-star";
 
+        // ==========================================
+// Aurora 5.0
+// Individual Dawn / Dusk Timing
+// ==========================================
+
+// Mỗi ngôi sao biến mất khác nhau lúc sáng
+star.dataset.dawnOffset =
+    (
+        Math.random() *
+        0.050
+    ).toFixed(4);
+
+
+// Và trở lại khác nhau khi tối
+star.dataset.duskOffset =
+    (
+        Math.random() *
+        0.055
+    ).toFixed(4);
+
+star.style.setProperty(
+    "--star-twinkle-duration",
+    `${2.5 + Math.random() * 3}s`
+);
+
         this.randomPosition(star);
 
         const size = this.randomSize();
